@@ -3861,30 +3861,7 @@ function gaweArsipHTML(w){
   return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arsip '+(window.__namaSesi||'')+' '+jenengWulan+'</title><style>body{font-family:sans-serif;margin:16px;color:#111}h1{color:#14532d}h2{background:#14532d;color:#fff;padding:8px;border-radius:8px;font-size:16px}.nota{border:1px solid #ccc;border-radius:8px;padding:10px;margin:8px 0}table{width:100%;border-collapse:collapse}td{padding:3px;border-bottom:1px solid #eee}.r{text-align:right}.tot{font-weight:bold}.kode{color:#666}input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}@media print{input{display:none}}</style></head><body>'
   +'<h1>ARSIP ORDER '+(window.__namaSesi||'')+' — '+jenengWulan+'</h1><p>'+list.length+' nota • Total '+fmt(total)+' • Didownload '+new Date().toLocaleString('id-ID')+'</p>'
   +'<input placeholder="Goleki toko / barang..." oninput="let q=this.value.toLowerCase();document.querySelectorAll(\'.nota\').forEach(n=>n.style.display=n.textContent.toLowerCase().includes(q)?\'\':\'none\')">'
-  +isi+'
-<script>
-// PWA v5.53: daftarke service worker ben app iso di-install & update otomatis
-if('serviceWorker' in navigator){
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('./sw.js').then(function(reg){
-      reg.addEventListener('updatefound', function(){
-        var nw = reg.installing;
-        if(nw) nw.addEventListener('statechange', function(){
-          if(nw.state === 'installed' && navigator.serviceWorker.controller){
-            // versi anyar wis siap — reload sepisan ben HP nganggo v5.53
-            window.location.reload();
-          }
-        });
-      });
-    }).catch(function(e){ console.log('SW gagal:', e); });
-  });
-  var __swReloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function(){
-    if(!__swReloaded){ __swReloaded = true; window.location.reload(); }
-  });
-}
-</script>
-</body></html>';
+  +isi+'</body></html>';
 }
 async function downloadArsipWulan(w){
   let namaFile='ARSIP-'+(window.__namaSesi||'SALES')+'-'+w+'.html';
@@ -3925,6 +3902,28 @@ function cekArsipWulan(){
 }
 setInterval(function(){let nl=document.getElementById('namaLogout'); if(nl&&window.__namaSesi) nl.textContent='LOGIN: '+window.__namaSesi;},1000); setTimeout(tampilTombolBackup,2000); setInterval(tampilTombolBackup,30000);
 setTimeout(cekArsipWulan,4000); setInterval(cekArsipWulan,3600e3);
+</script>
+
+<script>
+// PWA v5.53: daftarke service worker ben app iso di-install & update otomatis
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      reg.addEventListener('updatefound', function(){
+        var nw = reg.installing;
+        if(nw) nw.addEventListener('statechange', function(){
+          if(nw.state === 'installed' && navigator.serviceWorker.controller){
+            window.location.reload();
+          }
+        });
+      });
+    }).catch(function(e){ console.log('SW gagal:', e); });
+  });
+  var __swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if(!__swReloaded){ __swReloaded = true; window.location.reload(); }
+  });
+}
 </script>
 </body>
 </html>
