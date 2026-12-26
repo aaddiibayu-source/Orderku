@@ -981,6 +981,7 @@ function dataMuatanTanggal(tgl){
 function judulMuatan(key){ return key==="__DIGABUNG__"?"🚛 Gabungan":key==="__BELUM__"?"🛒":"🚛 "+key; }
 function urutMuatan(gabung){ return Object.keys(gabung).sort((a,b)=>{ let ba=barang.findIndex(x=>x.nama===a), bb2=barang.findIndex(x=>x.nama===b); let ja=ba>=0?jenisUrutan.indexOf(barang[ba].jenis):999, jb=bb2>=0?jenisUrutan.indexOf(barang[bb2].jenis):999; if(ja<0)ja=999; if(jb<0)jb=999; return ja-jb || a.localeCompare(b,'id',{numeric:true,sensitivity:'base'}); }); }
 function rrGambar(x,px,py,pw,ph,r){ x.beginPath(); if(x.roundRect){ x.roundRect(px,py,pw,ph,r); } else { x.moveTo(px+r,py); x.arcTo(px+pw,py,px+pw,py+ph,r); x.arcTo(px+pw,py+ph,px,py+ph,r); x.arcTo(px,py+ph,px,py,r); x.arcTo(px,py,px+pw,py,r); x.closePath(); } }
+const LEBAR_GAMBAR=720; /* v5.53-fix7: LEBAR gambar daftar harga + nota + muatan DIKUNCI 720px, dhuwur manut isi */
 async function gambarMuatan(keyMobil){
   try{ await Promise.race([document.fonts.load('74px "Amatya Signature"'),new Promise(r=>setTimeout(r,1200))]); }catch(e){}
   try{
@@ -1002,11 +1003,11 @@ async function gambarMuatan(keyMobil){
   let qtyCenterX=630; // v5.46: jumlah rata tengah digeser nganti space tengen (abang) = space kiwa (ungu) = padding kartu 44: pinggir tengen jumlah ~648, padha karo tulisan miwiti neng 72 (44 saka pinggir kartu kiwa)
   let tinggiKartu=barisPer.map(sc=>150+sc.names.length*74).reduce((t,h)=>t+h,0) + (barisPer.length-1)*28;
   let tinggi=BAND_ATAS + 24 + tinggiKartu + 16 + BAND_NGISOR;
-  let cv=document.createElement('canvas'); cv.width=720; cv.height=tinggi;
+  let cv=document.createElement('canvas'); cv.width=LEBAR_GAMBAR; cv.height=tinggi;
   let x=cv.getContext('2d');
-  x.fillStyle=ABU; x.fillRect(0,0,720,tinggi); // background abu-abu
+  x.fillStyle=ABU; x.fillRect(0,0,LEBAR_GAMBAR,tinggi); // background abu-abu
   // band nduwur: diagonal gelap (kiwa nduwur) -> terang -> transparan nganti tengah (ora katon)
-  let gAtas=x.createLinearGradient(0,0,720,BAND_ATAS);
+  let gAtas=x.createLinearGradient(0,0,LEBAR_GAMBAR,BAND_ATAS);
   gAtas.addColorStop(0,rgbaGelap(1)); gAtas.addColorStop(0.6,rgbaDari(theme.accent,0.55)); gAtas.addColorStop(1,rgbaDari(theme.accent,0));
   x.fillStyle=gAtas; x.fillRect(0,0,720,BAND_ATAS);
   // header putih + bayangan tipis ben tetep kewaca neng bagean sing wis transparan
@@ -1032,7 +1033,7 @@ async function gambarMuatan(keyMobil){
       let qty=d.gabungPerMobil[sc.key].gabung[nama];
       let qStr=fmt(qty);
       x.fillStyle='#111827'; x.font='700 36px Arial'; x.textAlign='left';
-      let lebarNama=x.measureText(nama).width;
+      while(nama.length>4&&x.measureText(nama).width>480){ nama=nama.slice(0,-2)+'…'; } /* v5.53-fix7: potong jeneng dawa */ let lebarNama=x.measureText(nama).width;
       x.fillText(nama,isiKiri,cy+34);
       x.font='900 36px Arial';
       let wQ=x.measureText(qStr).width;
@@ -1045,7 +1046,7 @@ async function gambarMuatan(keyMobil){
   });
   // band ngisor: dicocokke nduwur, kebalikane (diagonal gelap neng tengen ngisor -> transparan neng tengah)
   let bandNgisorTop=y+16-28;
-  let gNgisor=x.createLinearGradient(720,bandNgisorTop+BAND_NGISOR,0,bandNgisorTop);
+  let gNgisor=x.createLinearGradient(LEBAR_GAMBAR,bandNgisorTop+BAND_NGISOR,0,bandNgisorTop);
   gNgisor.addColorStop(0,rgbaGelap(1)); gNgisor.addColorStop(0.6,rgbaDari(theme.accent,0.55)); gNgisor.addColorStop(1,rgbaDari(theme.accent,0));
   x.fillStyle=gNgisor; x.fillRect(0,bandNgisorTop,720,BAND_NGISOR);
   x.save(); x.shadowColor='rgba(0,0,0,.3)'; x.shadowBlur=8; x.shadowOffsetY=2;
@@ -1077,8 +1078,8 @@ async function kirimHargaGambarWA(){ try{ await Promise.race([Promise.all([docum
   let _mc=document.createElement('canvas').getContext('2d'); _mc.font='italic 400 24px Arial';
   let _footerLines=[]; if(_footer){ let baris=''; _footer.split(/\s+/).forEach(k=>{ let coba=baris?baris+' '+k:k;
     if(_mc.measureText(coba).width>350&&baris){ _footerLines.push(baris); baris=k; } else baris=coba; }); if(baris)_footerLines.push(baris); }
-  let tinggi=225+lines.length*40+115+Math.max(0,_footerLines.length-1)*32;
-  let cv=document.createElement('canvas'); cv.width=720; cv.height=tinggi; let x=cv.getContext('2d');
+  let tinggi=225+lines.length*44+175+Math.max(0,_footerLines.length)*32; /* v5.53-fix7: 44px/baris = persis kaya gambare (sadurunge 40 -> buntut kepotong), +60 margin */
+  let cv=document.createElement('canvas'); cv.width=LEBAR_GAMBAR; cv.height=tinggi; let x=cv.getContext('2d');
   latarStruk(x,tinggi);
   x.fillStyle='#ffffff'; x.beginPath(); x.roundRect(14,14,692,tinggi-28,24); x.fill(); await watermarkMBS(x,tinggi);
   gambarHeaderStruk(x,'DAFTAR HARGA');
@@ -1086,7 +1087,7 @@ async function kirimHargaGambarWA(){ try{ await Promise.race([Promise.all([docum
   let _judulLewat=false; lines.forEach(ln=>{ let t=ln.replace(/\*/g,'').trim(); if(!t){ y+=22; return; } if(!_judulLewat && /daftar harga/i.test(t)){ _judulLewat=true; return; } _judulLewat=true;
     let m=t.match(/^(.*?)\s*:\s*(Rp.*)$/);
     if(m){ let nm=m[1].replace(/^-\s*/,'').replace(/\s*\(/,'   (');
-      let hr='Rp '+fmt(parseInt(m[2].replace(/\D/g,''),10)*1000);
+      let hr='Rp '+fmt(parseInt(m[2].replace(/\D/g,''),10)*1000); x.font='400 26px Arial'; while(nm.length>4&&x.measureText(nm).width>430){ nm=nm.slice(0,-2)+'\u2026'; } /* v5.53-fix7: potong jeneng dawa */
       x.textAlign='left'; x.fillStyle='#111827'; x.font='400 26px Arial'; x.fillText(nm,48,y);
       x.textAlign='right'; x.font='700 26px Arial'; x.fillText(hr,672,y);
       let x1=48+x.measureText(nm).width+14, x2=672-x.measureText(hr).width-14;
@@ -1605,7 +1606,7 @@ function tampilSemuaRiwayat(){ document.getElementById('cariHutang').value='';
     :'<div style="text-align:center;padding:26px;color:#888">Belum ada pembayaran yang tercatat.</div>'); }
 
 async function buatGambarBukti(){ try{ await Promise.race([Promise.all([document.fonts.load('40px Cocogoose'),document.fonts.load('68px "Amatya Signature"')]),new Promise(r=>setTimeout(r,1200))]); }catch(e){} if(!buktiTerakhir){ alert('Gambar bukti hanya untuk pembayaran yang baru disimpan.'); return; }
-  let b=buktiTerakhir, cv=document.createElement('canvas'); cv.width=720; cv.height=1190;
+  let b=buktiTerakhir, cv=document.createElement('canvas'); cv.width=LEBAR_GAMBAR; cv.height=1190;
   let x=cv.getContext('2d');
   latarStruk(x,1190);
   x.fillStyle='#ffffff'; x.beginPath(); x.roundRect(14,14,692,1162,24); x.fill(); await watermarkMBS(x,1190);
@@ -1694,8 +1695,8 @@ function watermarkMBS(x,tinggi){ return new Promise(res=>{ let img=new Image();
   img.onerror=function(){res();}; img.src=LOGO_MBS; }); }
 async function bukaNotaGambar(id){ try{ await Promise.race([Promise.all([document.fonts.load('40px Cocogoose'),document.fonts.load('74px "Amatya Signature"')]),new Promise(r=>setTimeout(r,1200))]); }catch(e){} let o=orders.find(x=>x.id===id); if(!o) return; notaTerakhir=o;
   let items=o.items.filter(it=>(it.nama||'').trim()||parseFloat(it.qty||0));
-  let stAwal=statusBayar(o); let tbWA=(profil.teksWABawah||'').trim(); let tbBaris=tbWA?Math.min(6,Math.ceil(tbWA.length/30)):0; let tinggi=560+132-((stAwal==='transfer')?0:52)+items.length*64+190+((profil.teksWAAtas||'').trim()?46:0)+(tbWA?0:-40)-34+Math.max(0,tbBaris*30-110);
-  let cv=document.createElement('canvas'); cv.width=720; cv.height=tinggi;
+  let stAwal=statusBayar(o); let tbWA=(profil.teksWABawah||'').trim(); let tbBaris=tbWA?Math.min(6,Math.ceil(tbWA.length/30)):0; let tinggi=560+132-((stAwal==='transfer')?0:52)+items.length*64+190+((profil.teksWAAtas||'').trim()?46:0)+(tbWA?0:-40)+6+Math.max(0,tbBaris*30-110); /* v5.53-fix7: +40 margin buntut */
+  let cv=document.createElement('canvas'); cv.width=LEBAR_GAMBAR; cv.height=tinggi;
   let x=cv.getContext('2d');
   latarStruk(x,tinggi);
   x.save(); x.shadowColor='rgba(0,0,0,.55)'; x.shadowBlur=44; x.shadowOffsetY=22;
@@ -1709,7 +1710,7 @@ async function bukaNotaGambar(id){ try{ await Promise.race([Promise.all([documen
     x.fillText(profil.teksWAAtas.trim(),360,y-14); y+=46; }
   let info=[['Nomor Nota',o.kodeOrder],['Pelanggan',o.toko],['Alamat',o.alamat||'-'],['Tanggal',fmtTanggalLengkap(o.tanggal)]];
   info.forEach(r=>{ x.textAlign='left'; x.fillStyle='#6b7280'; x.font='400 25px Arial'; x.fillText(r[0],48,y);
-    x.textAlign='right'; x.fillStyle='#111827'; x.font='700 27px Arial'; x.fillText(r[1],672,y); y+=50; });
+    x.textAlign='right'; x.fillStyle='#111827'; let _fs2=27; x.font='700 '+_fs2+'px Arial'; while(x.measureText(r[1]).width>430&&_fs2>16){ _fs2-=2; x.font='700 '+_fs2+'px Arial'; } /* v5.53-fix7: font ngecikke dewe nek toko/alamat dawa */ x.fillText(r[1],672,y); y+=50; });
   y+=6; x.strokeStyle='#e5e7eb'; x.lineWidth=2; x.setLineDash([8,8]);
   x.beginPath(); x.moveTo(48,y); x.lineTo(672,y); x.stroke(); x.setLineDash([]); y+=48;
   x.save(); x.globalAlpha=0.13; x.fillStyle=theme.accent;
@@ -1721,7 +1722,7 @@ async function bukaNotaGambar(id){ try{ await Promise.race([Promise.all([documen
   items.forEach(it=>{ let bb=cariBarangKode(it.nama); let nama=bb?bb.nama:it.nama;
     let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0);
     x.fillStyle='#111827'; x.font='700 26px Arial'; x.textAlign='left';
-    x.fillText(fmt(it.qty),48,y); x.fillText(nama,150,y);
+    let hrStr0=fmt(parseFloat(it.harga||0)*1000); x.font='400 26px Arial'; let maxNama0=492-x.measureText(hrStr0).width-14-150; x.font='700 26px Arial'; while(nama.length>4&&x.measureText(nama).width>maxNama0){ nama=nama.slice(0,-2)+'…'; } /* v5.53-fix7: potong jeneng dawa */ x.fillText(fmt(it.qty),48,y); x.fillText(nama,150,y);
     x.textAlign='right'; x.font='400 26px Arial'; x.fillText(fmt(parseFloat(it.harga||0)*1000),492,y);
     x.font='700 26px Arial'; x.fillText(fmt(sub*1000),672,y); y+=64; });
   x.strokeStyle='#111827'; x.lineWidth=3; x.beginPath(); x.moveTo(48,y-30); x.lineTo(672,y-30); x.stroke(); y+=26;
@@ -2055,7 +2056,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix6';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix7';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
