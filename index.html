@@ -740,7 +740,7 @@ async function simpanPolaSales(){
 <div class="modalBg" id="modalSplit"><div class="modal"><h3>Pindah ke Mobil Lain</h3><p id="teksSplit" class="infoTeks" style="line-height:1.5"></p><div id="infoQtySplit"></div><label>Pindah ke Mobil</label><div class="pilihMobilSplit" id="listMobilSplit"></div><select id="splitMobil" style="display:none"></select><label>Qty yang dipindah</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="splitQty" type="number" inputmode="numeric" placeholder="1" oninput="anyarInfoQtySplit()"><div class="infoTeks">ℹ️ Cara memindah: long press di Qty baris order, pilih mobil tujuan dan isi jumlah yang dipindah. Tetap 1 baris, headernya jadi misalnya 🛒+Grandmax. Kalau jumlahnya sama dengan jumlah total, artinya 1 baris itu pindah semua. Untuk membatalkan split, long press qty-nya lagi lalu klik KEMBALIKAN KE MOBIL UTAMA.</div><button class="btnGreen" onclick="konfirmasiSplit()">PINDAH - TETAP 1 BARIS</button><button class="btnBlue" id="btnKembalikanSplit" style="display:none" onclick="kembalikanSplit()">↩️ KEMBALIKAN KE MOBIL UTAMA</button><button class="btnGray" onclick="closeModalSplit()">Batal</button></div></div>
 <div class="modalBg" id="modalMuatan" style="align-items:center;justify-content:center" onclick="if(event.target===this)closeModalMuatan()"><div class="modal" style="width:86%;border-radius:20px;max-height:86vh"><h3>🚛 Muatan per Mobil</h3><p id="muatanTanggal" style="color:#555;margin-bottom:10px"></p><div class="infoTeks">ℹ️ Muatannya dihitung per mobil untuk tanggal ini. Beratnya dari berat kemasan kali jumlah, sudah termasuk yang dipindah. Tonase di sisi kanan adalah total kilogram per mobil.</div><div id="tombolKirimMuatan" style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px"></div><div id="listMuatan"></div><button class="btnGray" onclick="closeModalMuatan()">Tutup</button></div></div>
 <div class="modalBg" id="modalMuatanGambar" onclick="if(event.target===this)tutupModalMuatanGambar()"><div class="modal" style="max-height:90vh"><h3>🚛 Gambar Muatan</h3> <!-- v5.39: lebar popup = popup gambar nota WA (modalNota): selebar layar penuh --><div id="previewMuatanGambar"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btnKecil" style="font-weight:900;background:#25D366;color:#fff" onclick="bagikanGambarMuatan()">📤 Kirim WA</button><a id="simpanMuatanGambar" class="btnKecil" href="#" download style="text-decoration:none">💾 Simpan Gambar</a><button class="btnGray" onclick="tutupModalMuatanGambar()">Tutup</button></div></div></div>
-<div class="modalBg" id="modalHargaWA"><div class="modal"><h3>📋 Daftar Harga - Kirim WA</h3><p style="color:#555;font-size:13px">Icon per jenis mengikuti yang kamu atur di Pengaturan. Urutannya juga mengikuti urutan Kategori Barang.</p><textarea id="teksHargaWA"></textarea><button class="btnGreen" onclick="bukaPilihPelangganWA()">👥 PILIH PELANGGAN</button><button class="btnBlue" style="background:#128C7E" onclick="kirimHargaGambarWA()">🖼️ KIRIM GAMBAR</button><button class="btnBlue" style="background:#25D366" onclick="kirimHargaWA()">💬 KIRIM TEKS</button><button class="btnGray" onclick="closeModalHargaWA()">Tutup</button></div></div>
+<div class="modalBg" id="modalHargaWA"><div class="modal"><h3>📋 Daftar Harga - Kirim WA</h3><p style="color:#555;font-size:13px">Icon per jenis mengikuti yang kamu atur di Pengaturan. Urutannya juga mengikuti urutan Kategori Barang.</p><textarea id="teksHargaWA"></textarea><button class="btnGreen" onclick="bukaPilihPelangganWA()">👥 PILIH PELANGGAN</button><button class="btnBlue" style="background:#128C7E" onclick="kirimHargaGambarWA()">🖼️ KIRIM GAMBAR 2 KOLOM (1 FILE)</button><button class="btnBlue" style="background:#dc2626" onclick="pdfDaftarHarga()">📄 KIRIM PDF (1 FILE, JERNIH)</button><button class="btnBlue" style="background:#25D366" onclick="kirimHargaWA()">💬 KIRIM TEKS</button><button class="btnGray" onclick="closeModalHargaWA()">Tutup</button></div></div>
 <div class="modalBg" id="modalPelangganWA"><div class="modal"><h3>👥 Pilih Pelanggan</h3><p class="infoTeks">Hanya pelanggan yang punya nomor HP. Klik namanya, langsung masuk WA dengan teks yang sudah kamu edit.</p><input autocomplete="off" autocorrect="off" spellcheck="false" id="cariPelangganWA" placeholder="Ketik nama / toko / alamat..." oninput="renderPelangganWA()" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px;background:var(--inputBg);color:var(--text);box-sizing:border-box"><div id="listPelangganWA" style="max-height:50vh;overflow:auto;margin-top:8px"></div><button class="btnGray" onclick="document.getElementById('modalPelangganWA').classList.remove('show')">Batal</button></div></div>
 <div class="modalBg" id="modalBayarHutang"><div class="modal"><h3>💵 Bayar Hutang</h3><div id="infoBayarHutang" style="font-weight:800;margin-bottom:10px"></div><label>Jumlah Bayar (ribu)</label><input autocomplete="off" autocorrect="off" spellcheck="false" id="jumlahBayarHutang" type="text" oninput="titikLangsung(this)" inputmode="numeric" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:20px;font-weight:900;background:var(--inputBg);color:var(--text);box-sizing:border-box"><label style="margin-top:12px">Metode</label><div style="display:flex;gap:8px"><button class="btnKecil" id="metodeTunai" style="flex:1;padding:12px" onclick="pilihMetodeBayar('tunai')">💵 Tunai</button><button class="btnKecil" id="metodeTransfer" style="flex:1;padding:12px" onclick="pilihMetodeBayar('transfer')">🏦 Transfer</button></div><button class="btnGreen" style="margin-top:14px" onclick="simpanBayarHutang()">SIMPAN PEMBAYARAN</button><button class="btnGray" onclick="document.getElementById('modalBayarHutang').classList.remove('show')">Batal</button></div></div>
 <div class="modalBg" id="modalTeksHutang"><div class="modal"><h3 id="judulTeksHutang">🧾 Tagihan</h3><p class="infoTeks">Teksnya bisa di-edit dulu sebelum dikirim.</p><textarea id="teksHutangWA"></textarea><button class="btnGreen" id="btnGambarBukti" onclick="buatGambarBukti()">🧾 BUAT GAMBAR BUKTI</button><div id="previewBukti" style="text-align:center;margin:10px 0"></div><button class="btnBlue" id="btnKirimTeksHutang" style="background:#25D366" onclick="kirimTeksHutangWA()">💬 KIRIM TEKS LEWAT WA</button><button class="btnGray" onclick="document.getElementById('modalTeksHutang').classList.remove('show')">Tutup</button></div></div>
@@ -1072,37 +1072,175 @@ function renderPelangganWA(){ let q=document.getElementById('cariPelangganWA').v
 function kirimWAkePelanggan(i){ let p=pelanggan[i]; if(!p) return; let no=(p.hp||'').replace(/\D/g,''); if(no.startsWith('0')) no='62'+no.slice(1); let teks=document.getElementById('teksHargaWA').value; window.open('https://wa.me/'+no+'?text='+encodeURIComponent(teks),'_blank'); }
 function salinHargaWA(){ let ta=document.getElementById('teksHargaWA'); ta.select(); if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(()=>alert('Teks harga sudah di-copy. Tinggal paste di WA.')); } else { document.execCommand('copy'); alert('Teks harga sudah di-copy.'); } }
 
-async function kirimHargaGambarWA(){ try{ await Promise.race([Promise.all([document.fonts.load('40px Cocogoose'),document.fonts.load('68px "Amatya Signature"')]),new Promise(r=>setTimeout(r,1200))]); }catch(e){}
+function pdfDaftarHarga(){
+  /* v5.53-fix9: SATU FILE sing tetep cetha neng WA = PDF. WA ngirim PDF minangka DOKUMEN, TANPA dikompres. */
   let lines=document.getElementById('teksHargaWA').value.split('\n');
   let _footer=''; for(let i=lines.length-1;i>=0;i--){ let t=lines[i].replace(/\*/g,'').trim(); if(t && !/:\s*Rp/.test(t) && !lines[i].includes('*')){ _footer=t; lines.splice(i,1); break; } if(t) break; }
-  let _mc=document.createElement('canvas').getContext('2d'); _mc.font='italic 400 24px Arial';
-  let _footerLines=[]; if(_footer){ let baris=''; _footer.split(/\s+/).forEach(k=>{ let coba=baris?baris+' '+k:k;
-    if(_mc.measureText(coba).width>350&&baris){ _footerLines.push(baris); baris=k; } else baris=coba; }); if(baris)_footerLines.push(baris); }
-  let tinggi=225+lines.length*44+175+Math.max(0,_footerLines.length)*32; /* v5.53-fix7: 44px/baris = persis kaya gambare (sadurunge 40 -> buntut kepotong), +60 margin */
-  let cv=document.createElement('canvas'); cv.width=LEBAR_GAMBAR; cv.height=tinggi; let x=cv.getContext('2d');
-  latarStruk(x,tinggi);
-  x.fillStyle='#ffffff'; x.beginPath(); x.roundRect(14,14,692,tinggi-28,24); x.fill(); await watermarkMBS(x,tinggi);
-  gambarHeaderStruk(x,'DAFTAR HARGA');
-  let y=248;
-  let _judulLewat=false; lines.forEach(ln=>{ let t=ln.replace(/\*/g,'').trim(); if(!t){ y+=22; return; } if(!_judulLewat && /daftar harga/i.test(t)){ _judulLewat=true; return; } _judulLewat=true;
-    let m=t.match(/^(.*?)\s*:\s*(Rp.*)$/);
-    if(m){ let nm=m[1].replace(/^-\s*/,'').replace(/\s*\(/,'   (');
-      let hr='Rp '+fmt(parseInt(m[2].replace(/\D/g,''),10)*1000); x.font='400 26px Arial'; while(nm.length>4&&x.measureText(nm).width>430){ nm=nm.slice(0,-2)+'\u2026'; } /* v5.53-fix7: potong jeneng dawa */
-      x.textAlign='left'; x.fillStyle='#111827'; x.font='400 26px Arial'; x.fillText(nm,48,y);
-      x.textAlign='right'; x.font='700 26px Arial'; x.fillText(hr,672,y);
-      let x1=48+x.measureText(nm).width+14, x2=672-x.measureText(hr).width-14;
-      if(x2>x1){ x.strokeStyle='#9ca3af'; x.lineWidth=2; x.setLineDash([2,6]); x.beginPath(); x.moveTo(x1,y-7); x.lineTo(x2,y-7); x.stroke(); x.setLineDash([]); } }
-    else if(ln.includes('*')){ x.textAlign='left'; x.fillStyle=theme.accent; x.font='900 28px Arial'; x.fillText(t,48,y); }
-    else { x.textAlign='center'; x.fillStyle='#374151'; x.font='italic 400 24px Arial'; x.fillText(t,360,y); }
-    y+=44; });
-  y+=26; x.textAlign='center'; x.fillStyle='#6b7280'; x.font='400 22px Arial'; x.fillText('Hormat kami,',150,y);
-  x.fillStyle='#111827'; x.font='68px "Amatya Signature", cursive'; x.fillText(namaTTDA6(),150,y+62);
-  if(_footerLines.length){ x.textAlign='right'; x.fillStyle='#374151'; x.font='italic 400 24px Arial';
-    _footerLines.forEach((fl,i)=>x.fillText(fl,672,y+30+i*32)); }
-  cv.toBlob(function(blob){ let file=new File([blob],'daftar-harga.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Daftar Harga'}).catch(()=>{}); }
-    else { let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='daftar-harga.png'; a.click(); alert('Gambar daftar harga wis disimpen. Kirim manual lewat WA ya.'); }
-  },'image/png'); }
+  let groups=[]; let cur=null;
+  lines.forEach(ln=>{
+    let t=ln.replace(/\*/g,'').trim();
+    if(ln.includes('*') && t && !/daftar harga/i.test(t)){ cur={judul:t, baris:[]}; groups.push(cur); return; }
+    if(!cur){ cur={judul:'', baris:[]}; groups.push(cur); }
+    cur.baris.push(ln);
+  });
+  groups=groups.filter(g=>g.baris.some(l=>l.replace(/\*/g,'').trim()));
+  if(!groups.length) return;
+  function bersih(s){ return (s||'').replace(/[^\x20-\x7E]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').trim(); }
+  function lebar(s,sz,tebal){ let f=tebal?0.58:0.54, w=0; for(let c of s){ if(c===' '||c==='.') w+=0.28; else if(c>='0'&&c<='9') w+=0.556; else if('iIl|'.includes(c)) w+=0.28; else if('MW'.includes(c)) w+=0.9; else w+=f; } return w*sz; }
+  let rows=[];
+  groups.forEach(g=>{
+    if(g.judul) rows.push({j:'kat', t:bersih(g.judul)});
+    g.baris.forEach(ln=>{
+      let t=ln.replace(/\*/g,'').trim();
+      if(!t){ rows.push({j:'spasi'}); return; }
+      if(/daftar harga/i.test(t)) return;
+      let m=t.match(/^(.*?)\s*:\s*(Rp.*)$/);
+      if(m){ let nm=bersih(m[1].replace(/^-\s*/,'').replace(/\s*\(/,'   (')); let hr='Rp '+fmt(parseInt(m[2].replace(/\D/g,''),10)*1000);
+        while(nm.length>4 && lebar(nm,12,false)>330){ nm=nm.slice(0,-2)+'...'; }
+        rows.push({j:'item', nm:nm, hr:hr}); }
+      else rows.push({j:'teks', t:bersih(t)});
+    });
+  });
+  let footerBaris=[]; if(_footer){ let b=''; bersih(_footer).split(/\s+/).forEach(k=>{ let c=b?b+' '+k:k; if(lebar(c,10,false)>500&&b){ footerBaris.push(b); b=k; } else b=c; }); if(b) footerBaris.push(b); }
+  let pages=[]; let cur2=[]; let y=740;
+  function tinggiRow(r){ return r.j==='kat'?26 : r.j==='item'?22 : r.j==='spasi'?10 : 20; }
+  rows.forEach(r=>{ let h=tinggiRow(r); if(y-h<70){ pages.push(cur2); cur2=[]; y=740; } cur2.push(r); y-=h; });
+  let butuhFooter=30+16+14+footerBaris.length*14+20;
+  if(y-butuhFooter<70){ pages.push(cur2); cur2=[]; y=740; }
+  pages.push(cur2);
+  function isiHalaman(rows2, pungkasan){
+    let s=[]; let yy=740;
+    s.push('0.08 0.45 0.18 rg 0 772 595 70 re f');
+    s.push('1 1 1 rg BT /F2 20 Tf '+(297.5-lebar('MITRA BERKAH',20,true)/2).toFixed(1)+' 812 Td (MITRA BERKAH) Tj ET');
+    s.push('1 1 1 rg BT /F1 11 Tf '+(297.5-lebar('DAFTAR HARGA',11,false)/2).toFixed(1)+' 790 Td (DAFTAR HARGA) Tj ET');
+    rows2.forEach(r=>{
+      if(r.j==='kat'){ s.push('0.08 0.45 0.18 rg BT /F2 13 Tf 40 '+yy+' Td ('+r.t+') Tj ET'); yy-=26; }
+      else if(r.j==='item'){
+        s.push('0.1 0.1 0.1 rg BT /F1 12 Tf 40 '+yy+' Td ('+r.nm+') Tj ET');
+        let xh=555-lebar(r.hr,12,true);
+        s.push('0.1 0.1 0.1 rg BT /F2 12 Tf '+xh.toFixed(1)+' '+yy+' Td ('+r.hr+') Tj ET');
+        let x1=40+lebar(r.nm,12,false)+8, x2=xh-8;
+        if(x2>x1+10){ s.push('0.65 0.65 0.65 RG 1 w [2 3] 0 d '+x1.toFixed(1)+' '+(yy-4)+' m '+x2.toFixed(1)+' '+(yy-4)+' l S [] 0 d'); }
+        yy-=22; }
+      else if(r.j==='spasi'){ yy-=10; }
+      else { s.push('0.3 0.3 0.3 rg BT /F3 11 Tf '+(297.5-lebar(r.t,11,false)/2).toFixed(1)+' '+yy+' Td ('+r.t+') Tj ET'); yy-=20; }
+    });
+    if(pungkasan){
+      yy-=14;
+      s.push('0.4 0.4 0.4 rg BT /F1 11 Tf '+(297.5-lebar('Hormat kami,',11,false)/2).toFixed(1)+' '+yy+' Td (Hormat kami,) Tj ET'); yy-=24;
+      let nmT=bersih(namaTTDA6()); if(!nmT) nmT='Mitra Berkah';
+      s.push('0.1 0.1 0.1 rg BT /F3 17 Tf '+(297.5-lebar(nmT,17,false)/2).toFixed(1)+' '+yy+' Td ('+nmT+') Tj ET'); yy-=20;
+      footerBaris.forEach(fl=>{ s.push('0.3 0.3 0.3 rg BT /F3 10 Tf '+(297.5-lebar(fl,10,false)/2).toFixed(1)+' '+yy+' Td ('+fl+') Tj ET'); yy-=14; });
+    }
+    return s.join('\n');
+  }
+  let isiPages=pages.map((p,idx)=>isiHalaman(p, idx===pages.length-1));
+  let objs=[];
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  let kids=[];
+  isiPages.forEach((c,i)=>{ let pg=6+2*i, ct=7+2*i; kids.push(pg+' 0 R');
+    objs[pg]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+ct+' 0 R >>';
+    objs[ct]='<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream'; });
+  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+isiPages.length+' >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  objs[5]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>';
+  let n=6+2*isiPages.length;
+  let pdf='%PDF-1.4\n'; let off=[0];
+  for(let k=1;k<n;k++){ off[k]=pdf.length; pdf+=k+' 0 obj\n'+objs[k]+'\nendobj\n'; }
+  let xref=pdf.length;
+  pdf+='xref\n0 '+n+'\n0000000000 65535 f \n';
+  for(let k=1;k<n;k++){ pdf+=('0000000000'+off[k]).slice(-10)+' 00000 n \n'; }
+  pdf+='trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  let file=new File([pdf],'daftar-harga.pdf',{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Daftar Harga'}).catch(()=>{}); }
+  else { let a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download='daftar-harga.pdf'; a.click(); alert('PDF daftar harga wis didownload (1 file, kabeh barang). Kirim lewat WA nganggo Lampirkan > Dokumen — WA ora ngompres dokumen, dadine tetep cetha.'); }
+}
+async function kirimHargaGambarWA(){
+  /* v5.53-fix10: SATU gambar, 2 KOLOM, canvas 1440 lebar. 2 kolom = tinggi separuh gambar 1 kolom,
+     dadine sawise dikecikke WA (sisi paling dawa -> 1600px) tulisane 2x luwih gedhe lan tetep kebaca pas di-zoom.
+     Kategori ora dipedhot: saben kategori utuh neng siji kolom, dibagi rata kiri-kanan. */
+  try{ await Promise.race([Promise.all([document.fonts.load('40px Cocogoose'),document.fonts.load('68px "Amatya Signature"')]),new Promise(r=>setTimeout(r,1200))]); }catch(e){}
+  let lines=document.getElementById('teksHargaWA').value.split('\n');
+  let _footer=''; for(let i=lines.length-1;i>=0;i--){ let t=lines[i].replace(/\*/g,'').trim(); if(t && !/:\s*Rp/.test(t) && !lines[i].includes('*')){ _footer=t; lines.splice(i,1); break; } if(t) break; }
+  let groups=[]; let cur=null;
+  lines.forEach(ln=>{
+    let t=ln.replace(/\*/g,'').trim();
+    if(ln.includes('*') && t && !/daftar harga/i.test(t)){ cur={judul:t, baris:[]}; groups.push(cur); return; }
+    if(!cur){ cur={judul:'', baris:[]}; groups.push(cur); }
+    cur.baris.push(ln);
+  });
+  groups=groups.filter(g=>g.baris.some(l=>l.replace(/\*/g,'').trim()));
+  if(!groups.length) return;
+  let rows=[];
+  groups.forEach(g=>{
+    if(g.judul) rows.push({j:'kat', t:g.judul});
+    g.baris.forEach(ln=>{
+      let t=ln.replace(/\*/g,'').trim(); if(!t) return; if(/daftar harga/i.test(t)) return;
+      let m=t.match(/^(.*?)\s*:\s*(Rp.*)$/);
+      if(m){ let nm=m[1].replace(/^-\s*/,'').replace(/\s*\(/,'   ('); let hr='Rp '+fmt(parseInt(m[2].replace(/\D/g,''),10)*1000); rows.push({j:'item', nm:nm, hr:hr}); }
+      else rows.push({j:'teks', t:t});
+    });
+  });
+  let atas=[]; while(rows.length && rows[0].j==='teks'){ atas.push(rows.shift().t); }
+  let blok=[]; let curB=null;
+  rows.forEach(r=>{ if(r.j==='kat'){ curB={judul:r.t, rows:[]}; blok.push(curB); } else { if(!curB){ curB={judul:'', rows:[]}; blok.push(curB); } curB.rows.push(r); } });
+  let W=1440, M=28, PAD=44, GAP=32, COLW=(W-2*M-2*PAD-GAP)/2;
+  let COLX=[M+PAD, M+PAD+COLW+GAP];
+  let RH_ITEM=58, RH_KAT=56, RH_TEKS=44;
+  function tinggiBlok(b){ let h=b.judul?RH_KAT:0; b.rows.forEach(r=>{ h+= r.j==='item'?RH_ITEM:RH_TEKS; }); return h; }
+  let colH=[0,0], cols=[[],[]];
+  blok.forEach(b=>{ let c=colH[0]<=colH[1]?0:1; cols[c].push(b); colH[c]+=tinggiBlok(b); });
+  let HEADER_H=300;
+  let atasH=atas.length? atas.length*44+16 : 0;
+  let isiTop=HEADER_H+24+atasH;
+  let isiBottom=isiTop+Math.max(colH[0],colH[1]);
+  let tinggi=isiBottom+44+64+40+40+40;
+  let cv=document.createElement('canvas'); cv.width=W; cv.height=tinggi; let x=cv.getContext('2d');
+  let hex=theme.accent.replace('#','');
+  let rC=parseInt(hex.substr(0,2),16)/255,gC=parseInt(hex.substr(2,2),16)/255,bC=parseInt(hex.substr(4,2),16)/255;
+  let mx=Math.max(rC,gC,bC),mn=Math.min(rC,gC,bC),hue=0;
+  if(mx!==mn){ if(mx===rC)hue=((gC-bC)/(mx-mn))%6; else if(mx===gC)hue=(bC-rC)/(mx-mn)+2; else hue=(rC-gC)/(mx-mn)+4; hue*=60; if(hue<0)hue+=360; }
+  let bg=x.createLinearGradient(0,0,W,tinggi); bg.addColorStop(0,'hsl('+((hue+120)%360)+',50%,82%)'); bg.addColorStop(1,'hsl('+((hue+240)%360)+',55%,64%)');
+  x.fillStyle=bg; x.fillRect(0,0,W,tinggi);
+  x.fillStyle='#ffffff'; x.beginPath(); x.roundRect(M,M,W-2*M,tinggi-2*M,28); x.fill();
+  try{ let img=new Image(); await new Promise(res=>{ img.onload=res; img.onerror=res; img.src=LOGO_MBS; });
+    if(img.width){ x.save(); x.beginPath(); x.roundRect(M,M,W-2*M,tinggi-2*M,28); x.clip(); x.globalAlpha=0.055; x.translate(720,tinggi/2); x.rotate(-Math.PI/6); for(let yy=-tinggi;yy<tinggi;yy+=170) for(let xx=-1440;xx<1440;xx+=190) x.drawImage(img,xx,yy,96,96); x.restore(); } }catch(e){}
+  x.save(); x.beginPath(); x.roundRect(M,M,W-2*M,tinggi-2*M,28); x.clip();
+  x.fillStyle=theme.accent; x.fillRect(M,M,W-2*M,HEADER_H);
+  x.textAlign='center'; x.fillStyle='#ffffff'; x.font='900 54px Arial'; x.fillText('MITRA BERKAH',720,M+120);
+  x.font='700 30px Arial'; x.fillText('DAFTAR HARGA',720,M+185);
+  x.restore();
+  let y=isiTop;
+  atas.forEach(t=>{ x.textAlign='center'; x.fillStyle='#374151'; x.font='italic 400 30px Arial'; x.fillText(t,720,y-14); y+=44; });
+  for(let c=0;c<2;c++){
+    let cy=isiTop;
+    cols[c].forEach(b=>{
+      if(b.judul){ x.textAlign='left'; x.fillStyle=theme.accent; x.font='900 40px Arial'; x.fillText(b.judul,COLX[c],cy); cy+=RH_KAT; }
+      b.rows.forEach(r=>{
+        if(r.j==='item'){
+          let nm=r.nm;
+          x.font='700 36px Arial'; let wHr=x.measureText(r.hr).width;
+          x.font='400 36px Arial'; while(nm.length>4&&x.measureText(nm).width>COLW-wHr-24){ nm=nm.slice(0,-2)+'\u2026'; }
+          let wNm=x.measureText(nm).width;
+          x.textAlign='left'; x.fillStyle='#111827'; x.font='400 36px Arial'; x.fillText(nm,COLX[c],cy);
+          x.textAlign='right'; x.font='700 36px Arial'; x.fillText(r.hr,COLX[c]+COLW,cy);
+          let x1=COLX[c]+wNm+12, x2=COLX[c]+COLW-wHr-12;
+          if(x2>x1+10){ x.strokeStyle='#9ca3af'; x.lineWidth=2; x.setLineDash([2,6]); x.beginPath(); x.moveTo(x1,cy-11); x.lineTo(x2,cy-11); x.stroke(); x.setLineDash([]); }
+          cy+=RH_ITEM;
+        } else { x.textAlign='center'; x.fillStyle='#374151'; x.font='italic 400 30px Arial'; x.fillText(r.t,COLX[c]+COLW/2,cy); cy+=RH_TEKS; }
+      });
+    });
+  }
+  let fy=isiBottom+44;
+  x.textAlign='center'; x.fillStyle='#6b7280'; x.font='400 30px Arial'; x.fillText('Hormat kami,',720,fy);
+  x.fillStyle='#111827'; x.font='68px "Amatya Signature", cursive'; x.fillText(namaTTDA6(),720,fy+64);
+  if(_footer){ x.fillStyle='#374151'; x.font='italic 400 30px Arial'; x.fillText(_footer,720,fy+104); }
+  let blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+  let file=new File([blob],'daftar-harga-2-kolom.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Daftar Harga'}).catch(()=>{}); }
+  else { let a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=file.name; a.click(); alert('Gambar daftar harga 2 kolom wis didownload (1 file). Pas ngirim neng WA, pencet tombol HD ben gambare ora dikompres nemen lan tetep cetha.'); }
+}
 function kirimHargaWA(){ let teks=document.getElementById('teksHargaWA').value; window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank'); }
 function renderOrder(force){
   if(isTyping && !force){ return; }
@@ -2056,7 +2194,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix7';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix10';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
