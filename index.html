@@ -2054,7 +2054,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.52';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
@@ -2462,7 +2462,7 @@ function simpenVersiDasar(){ try{ localStorage.setItem('versiDasar49_'+(window._
 if(window.__masterVersi==null) window.__masterVersi=0;
 let __tiketCache={};
 function tiketHeaders(){ return {'apikey':configSync.key,'Authorization':'Bearer '+configSync.key,'Content-Type':'application/json'}; }
-function tiketUrlSales(){ return (window.__namaSesi||(typeof profil!=='undefined'&&profil.namaSales)||'').trim()||'Sales'; }
+function tiketUrlSales(){ return (window.__namaSesi||(typeof profil!=='undefined'&&profil.namaSales)||'').trim()||''; }
 async function tiketKlaim(idNota){
   if(!configSync.url||!configSync.key||!navigator.onLine) return {ok:true,offline:true};
   let sales=tiketUrlSales(); let id=String(idNota);
@@ -2960,7 +2960,8 @@ async function kirimAntrean(manual){ /* v5.53 ADMIN LIHAT SAJA */ try{ var _ss55
   }catch(e){ /* pre-flight gagal = kirim tetep mlaku kaya biyen; tiket/versi ora oleh ngalang-alangi kerja */ }
 
   try{
-    let sales=window.__namaSesi||(profil.namaSales||'').trim()||'Sales';
+    let sales=window.__namaSesi||(profil.namaSales||'').trim()||'';
+    if(!sales){ lagiKirim=false; if(typeof gambarIkonSync==='function') gambarIkonSync(); return; } /* v5.53-fix2: tanpa jeneng sesi, ORA kirim — dilarang gawe baris sales='Sales' */
     let hdr={'apikey':configSync.key,'Authorization':'Bearer '+configSync.key,'Content-Type':'application/json'};
     let masterKirim=daftar.filter(o=>String(o.id)==='__master__');
     let orderKirim=daftar.filter(o=>String(o.id)!=='__master__');
@@ -3032,7 +3033,7 @@ async function tarikDataPartner(){
         return;
       }
       if(antreanSync[row.id]){ let lama=null; try{lama=JSON.parse(hashTerkirim[row.id]||'null');}catch(e){}
-        if(lama&&(d._upd||0)>(lama._upd||0)&&d.toko&&orders.find(o=>String(o.id)===String(row.id))&&!window.__konflikDielingke){ window.__konflikDielingke=1;
+        if(lama&&(d._upd||0)>(lama._upd||0)&&d.toko&&orders.find(o=>String(o.id)===String(row.id))&&!window.__konflikDielingke&&!(function(){try{var s=JSON.parse(localStorage.getItem('sesiSales')||'null');return s&&(s.role==='admin'||s.lihatSaja);}catch(e){return false;}})()){ window.__konflikDielingke=1;
           setTimeout(()=>alert('⚠️ Sesi liya / import lagi ngedit nota '+(d.kodeOrder||row.id)+' ('+(d.toko||'')+') uga. Editan neng HP iki ORA dikirim — versi server luwih anyar. Delok nota iku, terus edit maneh nek perlu.'),500); }
         return; }
       let lokal=orders.find(o=>String(o.id)===String(row.id));
