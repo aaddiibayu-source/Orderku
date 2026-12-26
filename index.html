@@ -2055,7 +2055,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix3';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix4';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
@@ -3015,7 +3015,7 @@ async function tarikDataPartner(){
     rows.forEach(function(row){
       let d=row.data; if(!d) return;
       if(row.id==='__master__'){
-        if(antreanSync['__master__']&&(d.versi||0)>(__versiDasar['__master__']||0)&&typeof gabungMasterKonflik==='function'){
+        if(antreanSync['__master__']&&((d.versi||0)>(__versiDasar['__master__']||0)||(d._upd||0)>(window.__masterUpd||0))&&typeof gabungMasterKonflik==='function'){ /* v5.53-fix4: nek ana master lokal durung kekirim, pull KUDU merge (gabungMasterKonflik), ora oleh nimpa nganggo master server — iki sing marai rename kategori kalah meneng-meneng */
           gabungMasterKonflik(antreanSync['__master__'],d); adaBaru=true; return;
         }
         if(((d._upd||0)>(window.__masterUpd||0)||(!barang.length&&!pelanggan.length&&(d.barang||[]).length)) && JSON.stringify(d)!==JSON.stringify(antreanSync['__master__'])){
