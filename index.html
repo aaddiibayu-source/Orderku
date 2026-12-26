@@ -853,8 +853,8 @@ function bukaPilihIcon(jenis){
 function closeModalIcon(){ document.getElementById('modalIcon').classList.remove('show'); iconTargetJenis=null; }
 function pilihIconJenis(ic){ if(!iconTargetJenis) return; jenisIcon[iconTargetJenis]=ic||""; closeModalIcon(); renderPengaturan(); renderBarang(); }
 function simpanIconKetik(){ if(!iconTargetJenis) return; let v=document.getElementById('inputIconKetik').value.trim(); jenisIcon[iconTargetJenis]=v; closeModalIcon(); renderPengaturan(); renderBarang(); }
-function mulaiEditJenis(el,jenisAsal){ editJenisAsal=jenisAsal; el.dataset.asal=jenisAsal; }
-function selesaiEditJenis(el,jenisAsal){
+function mulaiEditJenis(el,jenisAsal){ editJenisAsal=jenisAsal; el.dataset.asal=jenisAsal; el.dataset.diproses=''; /* v5.53-fix6: reset pengaman double-fire saben fokus */ }
+function selesaiEditJenis(el,jenisAsal){ if(el.dataset.diproses) return; el.dataset.diproses='1'; /* v5.53-fix6: onchange+onblur loro-lorone ngundang — sing kapindho di-skip, ben ora alert duplikat palsu */
   let lama=editJenisAsal||el.dataset.asal||jenisAsal;
   let baru=(el.value||"").trim().toUpperCase();
   editJenisAsal=null;
@@ -2006,7 +2006,7 @@ function renderPengaturan(){
   sinkronRute();
   document.getElementById('listRute').innerHTML=ruteUrutan.map((r,i)=>`<div class="ruteRow"><b>${i+1}. ${r}</b><div style="display:flex;gap:6px"><button class="btnKecil btnGeser" ${i===0?'disabled':''} onclick="pindahRute(${i},-1)">▲</button><button class="btnKecil btnGeser" ${i===ruteUrutan.length-1?'disabled':''} onclick="pindahRute(${i},1)">▼</button><button class="btnRed" onclick="hapusRute(${i})">Hapus</button></div></div>`).join('');
   sinkronJenis();
-  document.getElementById('listJenis').innerHTML=jenisUrutan.map((j,i)=>{ let jml=jumlahBarangJenis(j); let kosong=jml===0; let warna=kosong?'#dc2626':'inherit'; return `<div class="jenisRow"><span class="no">${i+1}.</span><button class="btnIcon ${iconJenis(j)?'ada':''}" onclick="bukaPilihIcon('${escAtr(j)}' )" title="Ganti icon">${iconJenis(j)||'🖼️'}</button><input autocomplete="off" autocorrect="off" spellcheck="false" class="inputJenis ${kosong?'kosong':''}" style="color:${warna}" value="${j}" onfocus="mulaiEditJenis(this,'${j}')" onchange="selesaiEditJenis(this,'${j}')" onblur="selesaiEditJenis(this,'${j}')" onkeydown="if(event.key==='Enter'){this.blur();}"><div style="display:flex;gap:6px;flex-shrink:0"><button class="btnKecil btnGeser" ${i===0?'disabled':''} onclick="pindahJenis(${i},-1)">▲</button><button class="btnKecil btnGeser" ${i===jenisUrutan.length-1?'disabled':''} onclick="pindahJenis(${i},1)">▼</button></div></div>`; }).join('');
+  document.getElementById('listJenis').innerHTML=jenisUrutan.map((j,i)=>{ let jml=jumlahBarangJenis(j); let kosong=jml===0; let warna=kosong?'#dc2626':'inherit'; return `<div class="jenisRow"><span class="no">${i+1}.</span><button class="btnIcon ${iconJenis(j)?'ada':''}" onclick="bukaPilihIcon('${escAtr(j)}' )" title="Ganti icon">${iconJenis(j)||'🖼️'}</button><input autocomplete="off" autocorrect="off" spellcheck="false" class="inputJenis ${kosong?'kosong':''}" style="color:${warna}" value="${j}" onfocus="mulaiEditJenis(this,'${escAtr(j)}')" onchange="selesaiEditJenis(this,'${escAtr(j)}')" onblur="selesaiEditJenis(this,'${escAtr(j)}')" /* v5.53-fix5: escAtr — jeneng kategori nganggo apostrof (AABM'STAR) marai syntax error, handler edit ora tau mlaku */ onkeydown="if(event.key==='Enter'){this.blur();}"><div style="display:flex;gap:6px;flex-shrink:0"><button class="btnKecil btnGeser" ${i===0?'disabled':''} onclick="pindahJenis(${i},-1)">▲</button><button class="btnKecil btnGeser" ${i===jenisUrutan.length-1?'disabled':''} onclick="pindahJenis(${i},1)">▼</button></div></div>`; }).join('');
   applyTheme();
 }
 function tambahMobil(){ let v=document.getElementById('namaMobilBaru').value.trim(); if(!v) return; if(mobils.includes(v)){ alert('Mobil sudah ada.'); return; } mobils.push(v); document.getElementById('namaMobilBaru').value=""; renderPengaturan(); }
@@ -2055,7 +2055,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix4';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.53-fix6';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
