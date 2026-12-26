@@ -826,9 +826,19 @@ function skorFuzzy(query,target){
   if(qi<q.length) return -1;
   return 500-gapTotal*10-(t.length-q.length);
 }
+/* kemiripan 0..1 (jarak Levenshtein, huruf ketukar dihitung 1) */
+function miripKode(a,b){ let q=normalCari(a), t=normalCari(b); if(!q||!t) return 0;
+  let d=[...Array(q.length+1)].map((_,i)=>[i,...Array(t.length).fill(0)]); for(let j=0;j<=t.length;j++) d[0][j]=j;
+  for(let i=1;i<=q.length;i++) for(let j=1;j<=t.length;j++){ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(q[i-1]===t[j-1]?0:1));
+    if(i>1&&j>1&&q[i-1]===t[j-2]&&q[i-2]===t[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+  return 1-d[q.length][t.length]/Math.max(q.length,t.length); }
+/* angka ukuran harus sama: "ka 90g" bukan "ka 30g" */
+function angkaCocok(q,t){ let a=String(q).match(/\d+/g); if(!a) return true; let b=String(t).match(/\d+/g)||[]; return a.join(' ')===b.join(' '); }
 function cariFuzzy(query){
   let hasil=[];
-  barang.forEach(b=>{ if(b.aktif===false) return; let s1=skorFuzzy(query,b.kode); let s2=skorFuzzy(query,b.nama); let s=Math.max(s1,s2); if(s>=0) hasil.push({b,s}); });
+  barang.forEach(b=>{ let s=skorFuzzy(query,b.kode);
+    if(b.aktif===false){ let m=angkaCocok(query,b.kode)?miripKode(query,b.kode):0; if(m<=0.7) return; if(s<0) s=600*m; }
+    if(s>=0) hasil.push({b,s}); });
   hasil.sort((a,b2)=>b2.s-a.s);
   return hasil.map(x=>x.b);
 }
@@ -1283,7 +1293,7 @@ function posisiAutoBox(input,boxId){
 function tampilkanDropdown(cocok,input,orderId,idx){
   let box=document.getElementById('autoBox'); box.style.display='block'; box.classList.toggle('bisaGeser',cocok.length>5); posisiAutoBox(input,'autoBox');
   if(cocok.length===0){ box.innerHTML=`<div style="padding:11px 12px;color:#666;font-size:14px">Tidak ada barang yang cocok.</div>`; return; }
-  box.innerHTML=cocok.slice(0,10).map(b=>`<div class="autoItem" onclick="pilihAuto('${b.kode.replace(/'/g,"\\'")}',${orderId},${idx})"><b>${esc(b.kode)}</b><small>${fmt(b.harga)}</small></div>`).join('');
+  box.innerHTML=cocok.slice(0,10).map(b=>`<div class="autoItem" onclick="pilihAuto('${escAtr(b.kode)}',${orderId},${idx})"><b${b.aktif===false?' style="color:#dc2626"':''}>${esc(b.kode)}</b><small${b.aktif===false?' style="color:#dc2626"':''}>${fmt(b.harga)}</small></div>`).join('');
 }
 function onNamaInput(input,orderId,idx){
   isTyping=true;
