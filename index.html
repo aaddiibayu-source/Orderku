@@ -395,6 +395,11 @@ body.modeAdmin #btnTanggalInfoAdmin{flex:1;min-height:58px;padding:14px 18px;fon
 .orderRow .subtotal{width:auto;min-width:max(62px,calc(var(--lebarSub,0) * 1ch));padding-left:8px}
 .orderHeadLeft b{padding:0 2px;text-shadow:-1px -1px 0 var(--garisNama),1px -1px 0 var(--garisNama),-1px 1px 0 var(--garisNama),1px 1px 0 var(--garisNama),0 -2px 0 var(--garisNama),0 2px 0 var(--garisNama),-2px 0 0 var(--garisNama),2px 0 0 var(--garisNama)}
 .orderHead.plain .orderHeadLeft b{--garisNama:var(--garisPolos)}
+.chipBayar.lunas.riwayat{background:linear-gradient(90deg,#16a34a 0 62%,#dc2626 88% 100%)}
+.chipBayar.transfer.riwayat{background:linear-gradient(90deg,#2563eb 0 62%,#dc2626 88% 100%)}
+.orderCard.pernahKredit{position:relative}
+.orderCard.pernahKredit::after,.rekapHead.adaUtang::after{content:'';position:absolute;top:0;left:0;width:54px;height:54px;background:linear-gradient(135deg,#dc2626 0 22%,rgba(220,38,38,.75) 32%,rgba(220,38,38,0) 52%);pointer-events:none;z-index:2;border-top-left-radius:inherit}
+.itemRiwayat{cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.08)}
 </style></head>
 <body>
 <script>
@@ -1311,7 +1316,7 @@ function renderOrder(force){
   if(sortMode==='toko') filtered.sort((a,b)=>a.toko.localeCompare(b.toko)); else if(sortMode==='jarak') filtered.sort((a,b)=>skorJarak(a.alamat)-skorJarak(b.alamat) || a.toko.localeCompare(b.toko)); else filtered.sort((a,b)=>skorNota(a.kodeOrder)-skorNota(b.kodeOrder));
   document.getElementById('labelTanggalCount').textContent=filtered.length+' order';
   if(filtered.length===0){ document.getElementById('listOrder').innerHTML=`<div style="text-align:center;padding:30px;color:#666">Belum ada order tanggal ini.<br>Klik ❇️ di bawah.</div>`; return; }
-  document.getElementById('listOrder').innerHTML=filtered.map((o)=>{ let total=hitungTotal(o); let isEdit=editingOrderId===o.id; let labelMobil=labelMobilOrder(o); let isSplitOrder=labelMobil.includes("+"); let headCls=theme.gradient?"orderHead grad":"orderHead plain"; let rows=o.items.map((it,ii)=>{ let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0); let isSplitItem=(it.splitQty && parseFloat(it.splitQty)>0) || (it.mobil && it.mobil!==o.mobil); return `<div class="orderRow" data-order="${o.id}" data-idx="${ii}"><input autocomplete="off" autocorrect="off" spellcheck="false" class="qty ${isSplitItem?'qtySplit':''}" type="number" inputmode="numeric" placeholder="" value="${it.qty===""||it.qty===null||it.qty===undefined?"":it.qty}" oninput="ubahItem(this,${o.id},${ii},'qty')" onmousedown="mulaiLongPress(${o.id},${ii})" onmouseup="batalLongPress()" onmouseleave="batalLongPress()" ontouchstart="mulaiLongPress(${o.id},${ii})" ontouchend="batalLongPress()"><input class="nama" value="${esc(it.nama||"")}" placeholder="kode barang" autocomplete="off" autocorrect="off" spellcheck="false" oninput="onNamaInput(this,${o.id},${ii})" onblur="onNamaBlur(${o.id},${ii})" onfocus="onNamaFocus(this,${o.id},${ii})"><input autocomplete="off" autocorrect="off" spellcheck="false" class="harga" type="text" inputmode="numeric" placeholder="" value="${it.harga===""||it.harga===null||it.harga===undefined?"":fmt(it.harga)}" oninput="titikLangsung(this);ubahItem(this,${o.id},${ii},'harga')"><input class="tabNew" tabindex="0" aria-hidden="true" onfocus="tabKeBarisBerikutnya(${o.id},${ii})"><div class="subtotal">${sub?fmt(sub):""}</div></div>`; }).join(''); return `<div class="orderCard ${isEdit?'editing':''}" data-card="${o.id}"><div class="${headCls}" onclick="toggleEditOrder(${o.id})"><div class="orderHeadLeft"><b>${esc(o.toko)}</b><small>${esc(o.alamat)}</small></div><div class="orderHeadCenter"><button class="btnMobil ${isSplitOrder?'split':(o.mobil?'terpilih':'')}" onclick="event.stopPropagation();bukaPilihMobil(${o.id})">${labelMobil}</button></div><div class="orderHeadRight"><div class="kodeOrder">${esc(o.kodeOrder)}</div><button class="btnX" onclick="event.stopPropagation();hapusOrder(${o.id})">✕</button></div></div>${rows}<div class="orderTotalRow" onclick="selesaiEditOrder(${o.id})"><div style="display:flex;align-items:center;gap:6px"><b>Total</b><button class="btnStrukOrder" title="Cetak struk gambar" onclick="event.stopPropagation();bukaNotaGambar(${o.id})">📃</button></div><div style="display:flex;align-items:center"><span class="totalAngka">${total?fmt(total):""}</span><button class="btnPlusTotal" onclick="event.stopPropagation();tambahItem(${o.id})">+</button></div></div></div>`; }).join('');
+  document.getElementById('listOrder').innerHTML=filtered.map((o)=>{ let total=hitungTotal(o); let isEdit=editingOrderId===o.id; let labelMobil=labelMobilOrder(o); let isSplitOrder=labelMobil.includes("+"); let headCls=theme.gradient?"orderHead grad":"orderHead plain"; let rows=o.items.map((it,ii)=>{ let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0); let isSplitItem=(it.splitQty && parseFloat(it.splitQty)>0) || (it.mobil && it.mobil!==o.mobil); return `<div class="orderRow" data-order="${o.id}" data-idx="${ii}"><input autocomplete="off" autocorrect="off" spellcheck="false" class="qty ${isSplitItem?'qtySplit':''}" type="number" inputmode="numeric" placeholder="" value="${it.qty===""||it.qty===null||it.qty===undefined?"":it.qty}" oninput="ubahItem(this,${o.id},${ii},'qty')" onmousedown="mulaiLongPress(${o.id},${ii})" onmouseup="batalLongPress()" onmouseleave="batalLongPress()" ontouchstart="mulaiLongPress(${o.id},${ii})" ontouchend="batalLongPress()"><input class="nama" value="${esc(it.nama||"")}" placeholder="kode barang" autocomplete="off" autocorrect="off" spellcheck="false" oninput="onNamaInput(this,${o.id},${ii})" onblur="onNamaBlur(${o.id},${ii})" onfocus="onNamaFocus(this,${o.id},${ii})"><input autocomplete="off" autocorrect="off" spellcheck="false" class="harga" type="text" inputmode="numeric" placeholder="" value="${it.harga===""||it.harga===null||it.harga===undefined?"":fmt(it.harga)}" oninput="titikLangsung(this);ubahItem(this,${o.id},${ii},'harga')"><input class="tabNew" tabindex="0" aria-hidden="true" onfocus="tabKeBarisBerikutnya(${o.id},${ii})"><div class="subtotal">${sub?fmt(sub):""}</div></div>`; }).join(''); return `<div class="${pernahKredit(o)?'pernahKredit ':''}orderCard ${isEdit?'editing':''}" data-card="${o.id}"><div class="${headCls}" onclick="toggleEditOrder(${o.id})"><div class="orderHeadLeft"><b>${esc(o.toko)}</b><small>${esc(o.alamat)}</small></div><div class="orderHeadCenter"><button class="btnMobil ${isSplitOrder?'split':(o.mobil?'terpilih':'')}" onclick="event.stopPropagation();bukaPilihMobil(${o.id})">${labelMobil}</button></div><div class="orderHeadRight"><div class="kodeOrder">${esc(o.kodeOrder)}</div><button class="btnX" onclick="event.stopPropagation();hapusOrder(${o.id})">✕</button></div></div>${rows}<div class="orderTotalRow" onclick="selesaiEditOrder(${o.id})"><div style="display:flex;align-items:center;gap:6px"><b>Total</b><button class="btnStrukOrder" title="Cetak struk gambar" onclick="event.stopPropagation();bukaNotaGambar(${o.id})">📃</button></div><div style="display:flex;align-items:center"><span class="totalAngka">${total?fmt(total):""}</span><button class="btnPlusTotal" onclick="event.stopPropagation();tambahItem(${o.id})">+</button></div></div></div>`; }).join('');
 }
 async function toggleEditOrder(id){ if(window._lagiPindahCard===id){ window._lagiPindahCard=null; return; }
   if(editingOrderId!==id){ let o=orders.find(x=>x.id===id);
@@ -1592,7 +1597,23 @@ function ubahPelanggan(i,f,v){ pelanggan[i][f]=v; }
 function tambahBarisPelanggan(alamat){ bersihkanKosongPelanggan(); pelanggan.push({nama:"",toko:"",alamat:alamat,hp:""}); activeAlamat=alamat; renderPelanggan(); }
 function cekHapusPelanggan(i){ setTimeout(()=>{ let p=pelanggan[i]; if(!p) return; if((p.nama||"").trim()===""&&(p.toko||"").trim()===""){ pelanggan.splice(i,1); renderPelanggan(); } },200); }
 function geserMinggu(n){ let el=document.getElementById('tanggalRekap'); let d=new Date((el.value||todayStr())+'T00:00:00'); d.setDate(d.getDate()+n*7); el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); renderRekap(); }
-function statusBayar(o){ return o.bayar==='kredit'||o.bayar==='transfer'?o.bayar:'lunas'; }
+/* nota KREDIT yang sudah dibayar penuh lewat tombol Bayar dihitung lunas */
+function statusBayar(o){ if(o.bayar==='kredit'&&lunasDibayar(o)) return o.pembayaran[o.pembayaran.length-1].metode==='transfer'?'transfer':'lunas'; return o.bayar==='kredit'||o.bayar==='transfer'?o.bayar:'lunas'; }
+function lunasDibayar(o){ return (o.pembayaran||[]).length>0&&hitungTotal(o)>0&&sisaHutang(o)<=0; }
+function pernahKredit(o){ return !!(o.pernahKredit||o.bayar==='kredit'||(o.pembayaran||[]).length); }
+async function ubahStatus(id,st,kalauBatal){ let o=orders.find(x=>x.id===id); if(!o||beresTanggal[o.tanggal]) return;
+  let sblm=tglBerhutang();
+  if(st==='kredit'){
+    if(lunasDibayar(o)){
+      let total=o.pembayaran.reduce((t,p)=>t+(parseFloat(p.jumlah)||0),0), kode=[...new Set(o.pembayaran.map(p=>p.id))].join(', ');
+      if(await tanya('Batalkan pembayaran '+fmt(total)+'?\n'+o.toko+' • '+o.kodeOrder+'\nKode '+kode+' akan hilang dari riwayat.')){
+        catatLogEdit('batal-bayar',o,'pembayaran '+kode+' '+fmt(total)+' dibatalkan'); o.pembayaran=[]; }
+      else { if(!kalauBatal) return; st=kalauBatal; }
+    }
+    if(st==='kredit') o.pernahKredit=true;
+  }
+  if(o.bayar==='kredit') o.pernahKredit=true;
+  o.bayar=st; renderRekap(); renderOrder(true); renderHutang(); cekBisaBeres(sblm); }
 // ===== hutang sehari lunas -> tawarkan BERES =====
 function tglBerhutang(){ return new Set(notaKredit().map(o=>o.tanggal)); }
 function cekBisaBeres(sebelum){
@@ -1627,8 +1648,8 @@ function keHariRekap(h){
     let c=cari(); if(!c) return; c.scrollIntoView({block:'center',behavior:'smooth'});
     c.animate([{boxShadow:'0 0 0 0 transparent',outline:'4px solid transparent'},{boxShadow:'0 0 22px 8px var(--accent)',outline:'4px solid var(--accent)'},{boxShadow:'0 0 0 0 transparent',outline:'4px solid transparent'}],{duration:700,iterations:4}); },150);
 }
-function setBayar(id,st){ let o=orders.find(x=>x.id===id); if(!o||beresTanggal[o.tanggal]) return; let sblm=tglBerhutang(); o.bayar=st; renderRekap(); cekBisaBeres(sblm); }
-function siklusBayar(id){ let o=orders.find(x=>x.id===id); if(!o||beresTanggal[o.tanggal]) return; let urut=['lunas','transfer','kredit']; let sblm=tglBerhutang(); o.bayar=urut[(urut.indexOf(statusBayar(o))+1)%3]; renderRekap(); cekBisaBeres(sblm); }
+function setBayar(id,st){ ubahStatus(id,st); }
+function siklusBayar(id){ let o=orders.find(x=>x.id===id); if(!o) return; let urut=['lunas','transfer','kredit']; ubahStatus(id,urut[(urut.indexOf(statusBayar(o))+1)%3],'lunas'); }
 function renderRekap(){
   let tgl=document.getElementById('tanggalRekap').value||todayStr();
   let d=new Date(tgl+'T00:00:00'); let senin=new Date(d); senin.setDate(d.getDate()-((d.getDay()+6)%7));
@@ -1638,11 +1659,13 @@ function renderRekap(){
   let namaHari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   let a=new Date(hari[0]+'T00:00:00'), b=new Date(hari[6]+'T00:00:00');
   document.getElementById('btnTanggalRekap').textContent='📅 '+a.getDate()+' '+(a.getMonth()===b.getMonth()?'':bln[a.getMonth()]+' ')+'– '+b.getDate()+' '+bln[b.getMonth()]+' '+b.getFullYear();
-  if(filtered.length===0){ document.getElementById('listRekap').innerHTML='<div style="text-align:center;padding:30px;color:#666">Belum ada order minggu ini.</div>'; return; }
+  let terimaHari=h=>orders.reduce((t,o)=>t+(o.pembayaran||[]).reduce((u,p)=>u+(p.tanggal===h?parseFloat(p.jumlah)||0:0),0),0);
+  if(filtered.length===0&&!hari.some(h=>terimaHari(h)>0)){ document.getElementById('listRekap').innerHTML='<div style="text-align:center;padding:30px;color:#666">Belum ada order minggu ini.</div>'; return; }
   let labelSt={lunas:'LUNAS',transfer:'TRANSFER',kredit:'KREDIT'};
   document.getElementById('listRekap').innerHTML=[...hari].reverse().map(h=>{
     let list=filtered.filter(o=>o.tanggal===h).sort((x,y)=>skorNota(x.kodeOrder)-skorNota(y.kodeOrder));
-    if(list.length===0) return '';
+    let terima=terimaHari(h);
+    if(list.length===0&&!terima) return '';
     let totHari=list.reduce((t,o)=>t+hitungTotal(o),0);
     let tunai=list.filter(o=>statusBayar(o)==='lunas').reduce((t,o)=>t+hitungTotal(o),0);
     let transfer=list.filter(o=>statusBayar(o)==='transfer').reduce((t,o)=>t+hitungTotal(o),0);
@@ -1662,7 +1685,7 @@ function renderRekap(){
     if(tunai>0) bagianUang.push('Tunai '+fmt(tunai));
     if(transfer>0) bagianUang.push('Transfer '+fmt(transfer));
     if(kredit>0) bagianUang.push('Kredit '+fmt(kredit));
-    let head='<div class="'+headCls+' rekapHead" data-tgl="'+h+'"><span class="isiBeres"></span>'
+    let head='<div class="'+headCls+' rekapHead'+(kreditList.length?' adaUtang':'')+'" data-tgl="'+h+'"><span class="isiBeres"></span>'
       +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">'
       +'<div><b style="font-size:20px'+(dt.getDay()===0?';color:#fecaca':'')+'">'+namaHari[dt.getDay()]+(beres?' ✅':'')+'</b><br><small style="font-size:14px">'+dt.getDate()+' '+bln[dt.getMonth()]+' '+dt.getFullYear()+'</small></div>'
       +'<b style="font-size:23px">'+fmt(totHari)+'</b></div>'
@@ -1670,13 +1693,14 @@ function renderRekap(){
       +'<b style="font-size:17px">'+teksNota+'</b>'
       +(beres?'<small style="display:block;font-size:13px">BERES, kesimpen nganti arsip wulane didownload</small>':'')
       +(bagianUang.length?'<small style="display:block;font-size:13px;margin-top:3px">'+bagianUang.join(' , ')+'</small>':'')
+      +(terima>0?'<div style="border-top:1px solid rgba(255,255,255,.45);margin-top:7px;padding-top:6px;font-size:15px;font-weight:900">BAYAR HUTANG : '+fmt(terima)+'</div>':'')
       +'</div></div>';
     let isi=!terbuka?'':list.map(o=>{
       let st=statusBayar(o); let sisaO=sisaHutang(o);
       let jml=(st==='kredit'&&sisaO>0)?sisaO:hitungTotal(o);
       return '<div class="rekapWrap"><div class="rekapBg"><span>TRANSFER →</span><span>← KREDIT</span></div>'
       +'<div class="rekapCard" data-id="'+o.id+'"><div class="nama"><b>'+esc(o.toko)+'</b><small>'+esc(o.kodeOrder)+' • '+esc(o.alamat)+(o.mobil?' • 🚛 '+esc(o.mobil):'')+'</small></div>'
-      +'<button class="chipBayar '+st+'" data-id="'+o.id+'" title="Tekan lama untuk ganti">'+labelSt[st]+'</button>'
+      +'<button class="chipBayar '+st+(st!=='kredit'&&pernahKredit(o)?' riwayat':'')+'" data-id="'+o.id+'" title="Tekan lama untuk ganti">'+labelSt[st]+'</button>'
       +'<div class="tagihan'+(st==='kredit'&&sisaO>0?' kredit':'')+'" '+(st==='kredit'&&sisaO>0?'onclick="bukaBayarHutang('+o.id+')" title="Ketuk untuk melunasi"':'')+'>'+fmt(jml)+'</div></div></div>';
     }).join('');
     return '<div class="card'+(beres?' beres':'')+'">'+head+isi+'</div>';
@@ -1742,7 +1766,7 @@ function renderHutang(){
     let palingLama=Math.max(...g.list.map(o=>umurHari(o.tanggal)));
     let buka=hutangTerbuka===g.nama;
     let rows=buka?g.list.map(o=>{
-      let riwayat=(o.pembayaran||[]).map(p=>'<div style="font-size:12px;color:var(--muted);padding:2px 14px">↳ '+p.id+' • '+fmtTanggalLengkap(p.tanggal)+' • '+p.metode+' • '+fmt(p.jumlah)+'</div>').join('');
+      let riwayat=(o.pembayaran||[]).map(p=>'<div class="itemRiwayat" data-kode="'+p.id+'" style="font-size:12px;color:var(--muted);padding:7px 14px">↳ '+p.id+' • '+fmtTanggalLengkap(p.tanggal)+' • '+p.metode+' • '+fmt(p.jumlah)+'</div>').join('');
       return '<div style="display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0"><b>'+esc(o.kodeOrder)+'</b> <small style="color:var(--muted)">'+fmtTanggalLengkap(o.tanggal)+' • '+umurHari(o.tanggal)+' hari</small><br><small style="color:var(--muted)">'+esc(o.toko)+(o.alamat?' • '+esc(o.alamat):'')+' • Tagihan '+fmt(hitungTotal(o))+'</small></div><div style="text-align:right"><div style="font-weight:900;color:#dc2626">'+fmt(sisaHutang(o))+'</div><button class="btnKecil" style="margin-top:4px" onclick="bukaBayarHutang('+o.id+')">Bayar</button></div></div>'+riwayat;
     }).join(''):'';
     let btnWA=buka?'<div style="padding:10px 14px;display:flex;flex-direction:column;gap:8px"><button class="btnGreen" style="width:100%" data-nama="'+esc(g.nama)+'" onclick="bukaBayarPelanggan(this.dataset.nama)">💵 BAYAR HUTANG '+esc(g.nama.toUpperCase())+'</button>'+(hpPemilik(g.nama)?'<button class="btnBlue" style="background:#25D366;width:100%" data-nama="'+esc(g.nama)+'" onclick="bukaTagihanWA(this.dataset.nama)">💬 KIRIM TAGIHAN WA</button>':'')+'</div>':'';
@@ -1769,7 +1793,7 @@ function simpanBayarHutang(){ if(bayarTargetNama){ simpanBayarPelanggan(); retur
   if(jumlah>sisa){ alert('Jumlah bayar lebih dari sisa hutang '+fmt(sisa)+'.'); return; }
   let bayar={id:buatKodeBayar(),tanggal:todayStr(),jumlah:jumlah,metode:bayarMetode};
   let sblm=tglBerhutang(); if(!o.pembayaran) o.pembayaran=[]; o.pembayaran.push(bayar);
-  let sisaBaru=sisaHutang(o);
+  let sisaBaru=sisaHutang(o); bayar.sisaSaatItu=sisaBaru; o.pernahKredit=true;
   if(sisaBaru<=0) o.bayar=bayarMetode==='transfer'?'transfer':'lunas';
   document.getElementById('modalBayarHutang').classList.remove('show');
   renderHutang(); renderRekap();
@@ -1791,6 +1815,7 @@ function simpanBayarPelanggan(){ let nama=bayarTargetNama;
     rincian.push({o:o,masuk:masuk,sisa:sisaHutang(o)}); sisaBayar-=masuk; }
   let sisaTotal=notaKredit().filter(o=>pemilikDariOrder(o).toLowerCase()===nama.trim().toLowerCase()).reduce((s,o)=>s+sisaHutang(o),0);
   let notaSisa=notaKredit().filter(o=>pemilikDariOrder(o).toLowerCase()===nama.trim().toLowerCase()).length;
+  rincian.forEach(r=>{ r.o.pernahKredit=true; r.o.pembayaran.forEach(p=>{ if(p.id===kode) p.sisaSaatItu=sisaTotal; }); });
   document.getElementById('modalBayarHutang').classList.remove('show');
   renderHutang(); renderRekap();
   teksHutangHp=hpPemilik(nama);
@@ -1826,19 +1851,46 @@ function cariRiwayatHutang(){ let q=document.getElementById('cariHutang').value.
   let terpilih, judul;
   if(pakaiKode){ terpilih=cocokKode; judul='Pembayaran dengan kode "'+q.toUpperCase()+'"'; }
   else { terpilih=semua.filter(x=>(pemilikDariOrder(x.o)+' '+x.o.toko+' '+x.o.alamat).toLowerCase().includes(q)); judul='Riwayat pembayaran "'+q+'"'; }
-  terpilih.sort((a,b)=>a.p.tanggal<b.p.tanggal?1:-1);
-  hasil.innerHTML='<div style="font-weight:900;margin:4px 2px 10px">'+judul+' • '+terpilih.length+' pembayaran</div>'
-    +(terpilih.length?terpilih.map(x=>'<div class="barisBayar"><div style="display:flex;justify-content:space-between;gap:10px"><span class="kode">'+x.p.id+'</span><b>'+fmt(x.p.jumlah)+'</b></div><small style="color:var(--muted)">'+esc(x.o.toko)+' • '+esc(x.o.kodeOrder)+' • '+fmtTanggalLengkap(x.p.tanggal)+' • '+x.p.metode+' • sisa nota '+fmt(sisaHutang(x.o))+'</small></div>').join('')
-    :'<div style="text-align:center;padding:26px;color:#888">Tidak ketemu. Cek lagi nama toko atau kodenya.</div>');
+  hasil.innerHTML=htmlRiwayat(judul,terpilih,'Tidak ketemu. Cek lagi nama toko atau kodenya.');
 }
 
 function tampilSemuaRiwayat(){ document.getElementById('cariHutang').value='';
   let semua=[]; orders.forEach(o=>(o.pembayaran||[]).forEach(p=>semua.push({o,p})));
-  semua.sort((a,b)=>a.p.tanggal<b.p.tanggal?1:-1);
   document.getElementById('listHutang').style.display='none';
-  document.getElementById('hasilCariHutang').innerHTML='<div style="font-weight:900;margin:4px 2px 10px">Semua riwayat pembayaran • '+semua.length+' pembayaran</div>'
-    +(semua.length?semua.map(x=>'<div class="barisBayar"><div style="display:flex;justify-content:space-between;gap:10px"><span class="kode">'+x.p.id+'</span><b>'+fmt(x.p.jumlah)+'</b></div><small style="color:var(--muted)">'+esc(x.o.toko)+' • '+esc(x.o.kodeOrder)+' • '+fmtTanggalLengkap(x.p.tanggal)+' • '+x.p.metode+' • sisa nota '+fmt(sisaHutang(x.o))+'</small></div>').join('')
-    :'<div style="text-align:center;padding:26px;color:#888">Belum ada pembayaran yang tercatat.</div>'); }
+  document.getElementById('hasilCariHutang').innerHTML=htmlRiwayat('Semua riwayat pembayaran',semua,'Belum ada pembayaran yang tercatat.'); }
+
+/* satu kode = satu transaksi, dikelompokkan per tanggal + subtotal */
+function htmlRiwayat(judul,data,kosong){
+  let trx={}; data.forEach(x=>{ let t=trx[x.p.id]||(trx[x.p.id]={kode:x.p.id,tanggal:x.p.tanggal,metode:x.p.metode,jumlah:0,nota:[],toko:new Set()}); t.jumlah+=parseFloat(x.p.jumlah)||0; t.nota.push(x.o.kodeOrder); t.toko.add(x.o.toko); });
+  let list=Object.values(trx), hari={}; list.forEach(t=>(hari[t.tanggal]=hari[t.tanggal]||[]).push(t));
+  let atas='<div style="font-weight:900;margin:4px 2px 10px">'+esc(judul)+' • '+list.length+' pembayaran</div>';
+  if(!list.length) return atas+'<div style="text-align:center;padding:26px;color:#888">'+kosong+'</div>';
+  return atas+Object.keys(hari).sort().reverse().map(h=>
+    '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:900;margin:14px 2px 6px;padding-bottom:4px;border-bottom:2px solid var(--accent)"><span>'+fmtTanggalLengkap(h)+'</span><span>'+fmt(hari[h].reduce((s,t)=>s+t.jumlah,0))+'</span></div>'
+    +hari[h].map(t=>'<div class="barisBayar itemRiwayat" data-kode="'+esc(t.kode)+'"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:17px">'+esc([...t.toko].join(', '))+'</b><b>'+fmt(t.jumlah)+'</b></div><small style="color:var(--muted)"><span class="kode">'+esc(t.kode)+'</span> • '+esc(t.nota.join(', '))+' • '+(t.metode==='transfer'?'transfer':'tunai')+'</small></div>').join('')).join('');
+}
+
+/* buat ulang gambar bukti dari riwayat */
+function bukaBuktiLama(kode){
+  let data=[]; orders.forEach(o=>(o.pembayaran||[]).forEach((p,i)=>{ if(p.id===kode) data.push({o,p,i}); })); if(!data.length) return;
+  data.sort((a,b)=>a.o.tanggal<b.o.tanggal?-1:1);
+  let p=data[0].p, nama=pemilikDariOrder(data[0].o), jumlah=data.reduce((s,x)=>s+(parseFloat(x.p.jumlah)||0),0);
+  let sisa=p.sisaSaatItu!==undefined?p.sisaSaatItu:data.reduce((s,x)=>s+Math.max(0,hitungTotal(x.o)-x.o.pembayaran.slice(0,x.i+1).reduce((u,q)=>u+(parseFloat(q.jumlah)||0),0)),0);
+  let nota=data.map(x=>x.o.kodeOrder).join(', ');
+  buktiTerakhir={kode,toko:nama,nota,tanggalNota:data[0].o.tanggal,jumlah,metode:p.metode,tanggal:p.tanggal,sisa};
+  teksHutangHp=hpPemilik(nama);
+  document.getElementById('judulTeksHutang').textContent='🧾 Bukti Pembayaran';
+  document.getElementById('teksHutangWA').value='*BUKTI PEMBAYARAN '+profil.nama+'*\nKode: *'+kode+'*\n\nPelanggan: '+nama+'\nNota: '+nota+'\nBayar: *Rp '+fmt(jumlah*1000)+'*\nMetode: '+(p.metode==='transfer'?'Transfer':'Tunai')+'\nTanggal: '+fmtTanggalLengkap(p.tanggal)+'\nSisa hutang: *Rp '+fmt(sisa*1000)+'*';
+  bukaModalTeksHutang(); buatGambarBukti();
+}
+(function(){ let x=0,y=0,geser=false;
+  ['hasilCariHutang','listHutang'].forEach(id=>{ let el=document.getElementById(id);
+    el.addEventListener('pointerdown',e=>{ x=e.clientX; y=e.clientY; geser=false; });
+    el.addEventListener('pointermove',e=>{ if(Math.hypot(e.clientX-x,e.clientY-y)>10) geser=true; });
+    el.addEventListener('pointercancel',()=>{ geser=true; });
+    el.addEventListener('click',e=>{ let i=e.target.closest('.itemRiwayat'); if(i&&!geser) bukaBuktiLama(i.dataset.kode); });
+  });
+})();
 
 async function buatGambarBukti(){ try{ await Promise.race([Promise.all([document.fonts.load('40px Cocogoose'),document.fonts.load('68px "Amatya Signature"')]),new Promise(r=>setTimeout(r,1200))]); }catch(e){} if(!buktiTerakhir){ alert('Gambar bukti hanya untuk pembayaran yang baru disimpan.'); return; }
   let b=buktiTerakhir, cv=document.createElement('canvas'); cv.width=LEBAR_GAMBAR; cv.height=1190;
