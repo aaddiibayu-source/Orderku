@@ -393,8 +393,7 @@ body.modeAdmin #btnTanggalInfoAdmin{flex:1;min-height:58px;padding:14px 18px;fon
 .orderRow input.qty{-moz-appearance:textfield}.orderRow input.qty::-webkit-inner-spin-button,.orderRow input.qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .orderRow input.harga{width:max(56px,calc(var(--lebarHarga,0) * 1ch + 8px))}
 .orderRow .subtotal{width:auto;min-width:max(62px,calc(var(--lebarSub,0) * 1ch));padding-left:8px}
-.orderHeadLeft b{padding:0 2px;text-shadow:-1px -1px 0 var(--garisNama),1px -1px 0 var(--garisNama),-1px 1px 0 var(--garisNama),1px 1px 0 var(--garisNama),0 -2px 0 var(--garisNama),0 2px 0 var(--garisNama),-2px 0 0 var(--garisNama),2px 0 0 var(--garisNama)}
-.orderHead.plain .orderHeadLeft b{--garisNama:var(--garisPolos)}
+.orderHeadLeft{position:relative;z-index:3}
 .chipBayar.lunas.riwayat{background:linear-gradient(90deg,#16a34a 0 62%,#dc2626 88% 100%)}
 .chipBayar.transfer.riwayat{background:linear-gradient(90deg,#2563eb 0 62%,#dc2626 88% 100%)}
 .orderCard.pernahKredit{position:relative}
