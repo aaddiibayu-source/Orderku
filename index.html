@@ -1692,6 +1692,19 @@ function onTokoCardBlur(input, orderId){
   }, 180);
 }
 
+
+function nextKodeOrder(tgl){
+  let romawi=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][parseInt(tgl.slice(5,7))-1]||'?';
+  let bulan=tgl.slice(0,7);
+  let max=0;
+  orders.forEach(function(o){
+    if(!o.tanggal || o.tanggal.slice(0,7)!==bulan) return;
+    let n=skorNota(o.kodeOrder);
+    if(n<9999 && n>max) max=n;
+  });
+  return romawi+'-'+(max+1);
+}
+
 function tambahOrderBaru(){
   bersihkanBarisKosong();
   let tgl=document.getElementById('tanggalOrderHidden').value||todayStr();
@@ -1706,9 +1719,8 @@ function tambahOrderBaru(){
   }
   let ada=pelanggan.filter(p=>!isKosongPelanggan(p));
   if(ada.length===0){ alert('Pelanggan masih kosong. Tambah pelanggan dulu di menu Pelanggan.'); return; }
-  let romawi=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][parseInt(tgl.slice(5,7))-1];
   let mobilBaru=mobilUntukOrderBaru();
-  let newO={id:Date.now()*1000+Math.floor(Math.random()*1000),kodeOrder:romawi+"-\u2022",toko:"",alamat:"",tanggal:tgl,mobil:mobilBaru,items:[]};
+  let newO={id:Date.now()*1000+Math.floor(Math.random()*1000),kodeOrder:nextKodeOrder(tgl),toko:"",alamat:"",tanggal:tgl,mobil:mobilBaru,items:[]};
   orders.push(newO); editingOrderId=newO.id; setLastMobil(mobilBaru);
   if(typeof tandaiBerubah==='function') tandaiBerubah();
   renderOrder(true);
@@ -1728,9 +1740,8 @@ function konfirmasiOrderBaru(){
   let existing=orders.find(o=>o.toko===p.toko && (o.alamat||'')===(p.alamat||'') && o.tanggal===tgl);
   closeModalOrderBaru();
   if(existing){ editingOrderId=existing.id; setLastMobil(existing.mobil||""); renderOrder(true); setTimeout(()=>kedipkanCard(existing.id),60); return; }
-  let romawi=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][parseInt(tgl.slice(5,7))-1];
   let mobilBaru=mobilUntukOrderBaru();
-  let newO={id:Date.now()*1000+Math.floor(Math.random()*1000),kodeOrder:romawi+"-\u2022",toko:p.toko,alamat:p.alamat,tanggal:tgl,mobil:mobilBaru,items:[{qty:"",nama:"",harga:""}]};
+  let newO={id:Date.now()*1000+Math.floor(Math.random()*1000),kodeOrder:nextKodeOrder(tgl),toko:p.toko,alamat:p.alamat,tanggal:tgl,mobil:mobilBaru,items:[{qty:"",nama:"",harga:""}]};
   orders.push(newO); editingOrderId=newO.id; setLastMobil(mobilBaru); renderOrder(true);
   setTimeout(()=>{ window.scrollTo({top:document.body.scrollHeight}); },80);
 }
