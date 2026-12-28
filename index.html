@@ -378,6 +378,9 @@ body.modeAdmin #btnTanggalInfoAdmin{flex:1;min-height:58px;padding:14px 18px;fon
  body.modeAdmin #daftarSalesKelola{grid-template-columns:repeat(2,1fr)}
  body.modeAdmin .homeCard,body.modeAdmin .barisBayar{border-radius:14px}
 }
+.titikRahasia{-webkit-text-security:disc}
+input.nama[type=search]{-webkit-appearance:none;appearance:none}
+input.nama::-webkit-search-cancel-button,input.nama::-webkit-search-decoration{-webkit-appearance:none}
 </style>
 <style>#autoPelanggan{width:min(92vw,440px)}#autoPelanggan .autoItem{flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;padding:13px 14px}#autoPelanggan .autoItem b{white-space:normal;overflow:visible;text-overflow:clip;font-size:17px}#autoPelanggan .autoItem small{white-space:normal;font-size:14px}</style><style>
 #autoPelanggan,#autoBox{overflow-y:scroll;scrollbar-width:auto;padding-right:6px}
@@ -454,7 +457,7 @@ body.modeAdmin #btnTanggalInfoAdmin{flex:1;min-height:58px;padding:14px 18px;fon
   <button class="drawerItem" id="drawer-backup" onclick="backupSaiki()" style="display:none;color:#92400e;font-weight:800"><span>●</span>BACKUP</button>
   <button class="drawerItem" id="drawer-pengaturan" onclick="showPage('pengaturan')"><span>⚙️</span>PENGATURAN</button>
   <button class="drawerItem" id="drawer-logout" onclick="gantiSalesDevice()" style="margin-top:auto;color:#dc2626"><span>🚪</span><span style="width:auto;font-size:16px">LOGOUT</span><small id="namaLogout" style="margin-left:auto;color:#888;font-weight:600"></small></button>
-  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.54-kartu</div>
+  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.55</div>
 </div>
 <div class="page active" id="page-order">
   <div class="wrap">
@@ -542,7 +545,7 @@ body.modeAdmin #btnTanggalInfoAdmin{flex:1;min-height:58px;padding:14px 18px;fon
         <button class="btnGreen" style="flex:2;padding:13px" id="btnSimpanPola" onclick="simpanPolaSales()"> SIMPAN POLA</button>
       </div>
       <button class="btnKecil" style="width:100%;padding:11px;margin-top:8px" onclick="lupaPolaPin()"><span class='ikAdm'><svg viewBox='0 0 24 24'><circle cx='8' cy='15' r='4.5'/><path d='M11.5 11.5 21 2M16 7l3 3M13.5 9.5l2 2'/></svg></span> Lupa pola? Pakai PIN Admin</button>
-      <div id="barisPinAdmin" style="display:none;margin-top:8px"><input id="inputPinAdmin" type="password" inputmode="numeric" placeholder="PIN Admin" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;background:var(--inputBg);color:var(--text);box-sizing:border-box"></div>
+      <div id="barisPinAdmin" style="display:none;margin-top:8px"><input id="inputPinAdmin" type="text" class="titikRahasia" inputmode="numeric" placeholder="PIN Admin" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;background:var(--inputBg);color:var(--text);box-sizing:border-box"></div>
       <p id="statusPolaAdm" style="color:#fef08a;font-size:14px;font-weight:700;margin-top:8px"></p>
       <button class="btnKecil" style="width:100%;max-width:320px;padding:12px;margin-top:10px;background:rgba(255,255,255,.2);color:#fff" onclick="tutupPopupPola()">✕ BATAL</button>
       </div>
@@ -765,7 +768,7 @@ async function simpanPolaSales(){
       <label style="font-size:13px;color:#555;display:block;margin-top:10px">Link Web App Jembatan</label>
       <input autocomplete="off" id="jembatanUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:13px;background:var(--inputBg);color:var(--text);box-sizing:border-box;margin-top:4px">
       <label style="font-size:13px;color:#555;display:block;margin-top:10px">Kode Rahasia Jembatan (ORDERKU_TOKEN)</label>
-      <input autocomplete="off" type="password" id="jembatanToken" placeholder="Kode sing neng Script Properties" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:13px;background:var(--inputBg);color:var(--text);box-sizing:border-box;margin-top:4px">
+      <input autocomplete="off" type="text" class="titikRahasia" id="jembatanToken" placeholder="Kode sing neng Script Properties" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:13px;background:var(--inputBg);color:var(--text);box-sizing:border-box;margin-top:4px">
       <div style="display:flex;gap:8px;margin-top:12px"><button onclick="simpanJembatan()" style="flex:1;padding:12px;border:0;border-radius:10px;background:#14532d;color:#fff;font-weight:800">SIMPAN</button><button onclick="tesJembatan()" style="flex:1;padding:12px;border:1px solid #14532d;border-radius:10px;background:#fff;color:#14532d;font-weight:800">TES JEMBATAN</button></div>
       <div id="jembatanStatus" style="margin-top:10px;font-size:13px;color:var(--muted)"></div>
     </div>
@@ -836,6 +839,13 @@ let jenisIcon={"GULA PASIR":"🍬","TEPUNG":"🌾","MINYAK":"🫒","BERAS":"🍚
 let iconPilihan=["🍬","🌾","🫒","🍚","🧂","🥤","🧃","🍫","🧈","🥛","🍞","🥜","🧄","🧅","🥚","🍯","🧁","🍪","🥫","🧴","📦","⭐","🔥","💧"];
 let orders=JSON.parse(JSON.stringify(ordersDefault));
 let orderCounter=0;
+/* v5.55: bedakan scroll vs tekan vs tekan lama. Jari geser >10px = scroll, kabeh tekan lama batal */
+window.__gestur={x:0,y:0,turun:false,geser:false};
+document.addEventListener('pointerdown',e=>{ if(!e.isPrimary) return; window.__gestur={x:e.clientX,y:e.clientY,turun:true,geser:false}; },true);
+document.addEventListener('pointermove',e=>{ let g=window.__gestur; if(e.isPrimary&&g.turun&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>10) g.geser=true; },true);
+document.addEventListener('pointerup',e=>{ if(e.isPrimary) window.__gestur.turun=false; },true);
+document.addEventListener('pointercancel',e=>{ if(e.isPrimary){ window.__gestur.geser=true; window.__gestur.turun=false; } },true);
+document.addEventListener('scroll',()=>{ if(window.__gestur.turun) window.__gestur.geser=true; },true);
 let theme={accent:"#16a34a",bg:"#e8eaf0",card:"#eef0f4",neum:true,gradient:true,dark:false,showInfo:false};
 let activeAcc=null;
 let activeJenis=null, activeAlamat=null, currentPage='order', activeOrderId=null, editingOrderId=null;
@@ -1367,8 +1377,6 @@ function renderOrder(force){ terapkanHurufKode();
     return `<div class="orderCard kosong ${isEdit?'editing':''}" data-card="${o.id}">
       <div class="orderHead plain" onclick="fokusTokoCard(${o.id})">
         <div class="orderHeadLeft" style="flex:1">
-          <input type="text" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;opacity:0;height:0;width:0;border:0;padding:0;margin:0;left:-9999px" value="">
-          <input type="password" tabindex="-1" aria-hidden="true" autocomplete="current-password" style="position:absolute;opacity:0;height:0;width:0;border:0;padding:0;margin:0;left:-9999px" value="">
           <input class="tokoKosong" type="search" name="xtoko" inputmode="search" placeholder="Ketik nama toko..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" data-1p-ignore="true" role="presentation"
             value="${esc(draft)}"
             oninput="window.__tokoDraft={id:${o.id},v:this.value};onCariTokoCard(this,${o.id})"
@@ -1383,7 +1391,7 @@ function renderOrder(force){ terapkanHurufKode();
       </div>
     </div>`;
   }
-  let total=hitungTotal(o); let isEdit=editingOrderId===o.id; let labelMobil=labelMobilOrder(o); let isSplitOrder=labelMobil.includes("+"); let headCls=theme.gradient?"orderHead grad":"orderHead plain"; let rows=o.items.map((it,ii)=>{ let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0); let isSplitItem=(it.splitQty && parseFloat(it.splitQty)>0) || (it.mobil && it.mobil!==o.mobil); return `<div class="orderRow" data-order="${o.id}" data-idx="${ii}"><input autocomplete="off" autocorrect="off" spellcheck="false" class="qty ${isSplitItem?'qtySplit':''}" type="number" inputmode="numeric" placeholder="" value="${it.qty===""||it.qty===null||it.qty===undefined?"":it.qty}" oninput="ubahItem(this,${o.id},${ii},'qty')" onmousedown="mulaiLongPress(${o.id},${ii})" onmouseup="batalLongPress()" onmouseleave="batalLongPress()" ontouchstart="mulaiLongPress(${o.id},${ii})" ontouchend="batalLongPress()"><input class="nama" value="${esc(it.nama||"")}" placeholder="kode barang" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" name="kode-brg" oninput="onNamaInput(this,${o.id},${ii})" onblur="onNamaBlur(${o.id},${ii})" onfocus="onNamaFocus(this,${o.id},${ii})"><input autocomplete="off" autocorrect="off" spellcheck="false" class="harga" type="text" inputmode="numeric" placeholder="" value="${it.harga===""||it.harga===null||it.harga===undefined?"":fmt(it.harga)}" oninput="titikLangsung(this);ubahItem(this,${o.id},${ii},'harga')"><input class="tabNew" tabindex="0" aria-hidden="true" onfocus="tabKeBarisBerikutnya(${o.id},${ii})"><div class="subtotal">${sub?fmt(sub):""}</div></div>`; }).join(''); return `<div class="${pernahKredit(o)?'pernahKredit ':''}orderCard ${isEdit?'editing':''}" data-card="${o.id}"><div class="${headCls}" onclick="toggleEditOrder(${o.id})"><div class="orderHeadLeft"><b>${esc(o.toko)}</b><small>${esc(o.alamat)}</small></div><div class="orderHeadCenter"><button class="btnMobil ${isSplitOrder?'split':(o.mobil?'terpilih':'')}" onclick="event.stopPropagation();bukaPilihMobil(${o.id})">${labelMobil}</button></div><div class="orderHeadRight"><div class="kodeOrder">${esc(o.kodeOrder)}</div><button class="btnX" onclick="event.stopPropagation();hapusOrder(${o.id})">✕</button></div></div>${rows}<div class="orderTotalRow" onclick="selesaiEditOrder(${o.id})"><div style="display:flex;align-items:center;gap:6px"><b>Total</b><button class="btnStrukOrder" title="Cetak struk gambar" onclick="event.stopPropagation();bukaNotaGambar(${o.id})">📚</button></div><div style="display:flex;align-items:center"><span class="totalAngka">${total?fmt(total):""}</span><button class="btnPlusTotal" onclick="event.stopPropagation();tambahItem(${o.id})">+</button></div></div></div>`; }).join('');
+  let total=hitungTotal(o); let isEdit=editingOrderId===o.id; let labelMobil=labelMobilOrder(o); let isSplitOrder=labelMobil.includes("+"); let headCls=theme.gradient?"orderHead grad":"orderHead plain"; let rows=o.items.map((it,ii)=>{ let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0); let isSplitItem=(it.splitQty && parseFloat(it.splitQty)>0) || (it.mobil && it.mobil!==o.mobil); return `<div class="orderRow" data-order="${o.id}" data-idx="${ii}"><input autocomplete="off" autocorrect="off" spellcheck="false" class="qty ${isSplitItem?'qtySplit':''}" type="number" inputmode="numeric" placeholder="" value="${it.qty===""||it.qty===null||it.qty===undefined?"":it.qty}" oninput="ubahItem(this,${o.id},${ii},'qty')" oncontextmenu="return false" onmousedown="mulaiLongPress(${o.id},${ii})" onmouseup="batalLongPress()" onmouseleave="batalLongPress()" ontouchstart="mulaiLongPress(${o.id},${ii})" ontouchend="batalLongPress()"><input type="search" inputmode="text" enterkeyhint="next" class="nama" value="${esc(it.nama||"")}" placeholder="kode barang" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" name="kode-brg" oninput="onNamaInput(this,${o.id},${ii})" onblur="onNamaBlur(${o.id},${ii})" onfocus="onNamaFocus(this,${o.id},${ii})"><input autocomplete="off" autocorrect="off" spellcheck="false" class="harga" type="text" inputmode="numeric" placeholder="" value="${it.harga===""||it.harga===null||it.harga===undefined?"":fmt(it.harga)}" oninput="titikLangsung(this);ubahItem(this,${o.id},${ii},'harga')"><input class="tabNew" tabindex="0" aria-hidden="true" onfocus="tabKeBarisBerikutnya(${o.id},${ii})"><div class="subtotal">${sub?fmt(sub):""}</div></div>`; }).join(''); return `<div class="${pernahKredit(o)?'pernahKredit ':''}orderCard ${isEdit?'editing':''}" data-card="${o.id}"><div class="${headCls}" onclick="toggleEditOrder(${o.id})"><div class="orderHeadLeft"><b>${esc(o.toko)}</b><small>${esc(o.alamat)}</small></div><div class="orderHeadCenter"><button class="btnMobil ${isSplitOrder?'split':(o.mobil?'terpilih':'')}" onclick="event.stopPropagation();bukaPilihMobil(${o.id})">${labelMobil}</button></div><div class="orderHeadRight"><div class="kodeOrder">${esc(o.kodeOrder)}</div><button class="btnX" onclick="event.stopPropagation();hapusOrder(${o.id})">✕</button></div></div>${rows}<div class="orderTotalRow" onclick="selesaiEditOrder(${o.id})"><div style="display:flex;align-items:center;gap:6px"><b>Total</b><button class="btnStrukOrder" title="Cetak struk gambar" onclick="event.stopPropagation();bukaNotaGambar(${o.id})">📚</button></div><div style="display:flex;align-items:center"><span class="totalAngka">${total?fmt(total):""}</span><button class="btnPlusTotal" onclick="event.stopPropagation();tambahItem(${o.id})">+</button></div></div></div>`; }).join('');
 }
 async function toggleEditOrder(id){ if(window._lagiPindahCard===id){ window._lagiPindahCard=null; return; }
   if(editingOrderId!==id){ let o=orders.find(x=>x.id===id);
@@ -1513,7 +1521,7 @@ function onNamaBlur(orderId,idx){
 }
 function closeModalBarangBaru(){ document.getElementById('modalBarangBaru').classList.remove('show'); pendingBarangBaru=null; }
 function pilihBarangBaru(pilih){ if(!pendingBarangBaru) return; let o=orders.find(x=>x.id===pendingBarangBaru.orderId); if(pilih==='master'){ let it=o.items[pendingBarangBaru.idx]; barang.push({jenis:"LAINNYA",nama:pendingBarangBaru.nama,kode:pendingBarangBaru.nama.toLowerCase(),kemasan:"",berat:"",harga:it.harga===""?0:it.harga,hpp:0}); sinkronJenis(); alert('Barang "'+pendingBarangBaru.nama+'" masuk Daftar Barang (Jenis: LAINNYA).'); } closeModalBarangBaru(); renderOrder(true); }
-function mulaiLongPress(orderId,idx){ batalLongPress(); longPressTimer=setTimeout(()=>{ bukaSplit(orderId,idx); },600); }
+function mulaiLongPress(orderId,idx){ batalLongPress(); longPressTimer=setTimeout(()=>{ if(!window.__gestur.geser) bukaSplit(orderId,idx); },600); }
 function batalLongPress(){ if(longPressTimer){ clearTimeout(longPressTimer); longPressTimer=null; } }
 function bukaSplit(orderId,idx){ let o=orders.find(x=>x.id===orderId); if(!o) return; let it=o.items[idx]; if(!it) return; splitTarget={orderId,idx}; let mobilAsal=o.mobil||"🛒"; document.getElementById('btnKembalikanSplit').style.display=(it.splitQty||it.mobil)?'block':'none'; let infoSplit=it.splitQty?`<br>Split sekarang: <b>${it.splitQty} neng ${it.splitMobil||"🛒"}</b> (isi lagi untuk ganti)`:""; document.getElementById('teksSplit').innerHTML=`Pindah <b>${esc(fmtKode(it.nama)||'(kosong)')}</b> dari <b>${esc(o.toko)}</b> (${esc(o.kodeOrder)})<br>Mobil utama: <b>${mobilAsal}</b> • Qty total: <b>${it.qty||0}</b>${infoSplit}<br><span style="font-size:13px">Tetap 1 baris. Header nanti jadi 🛒+Grandmax.</span>`; let mobilHariIni=[...new Set(orders.filter(x=>x.tanggal===o.tanggal).flatMap(x=>x.items.map(y=>mobilItem(x,y))).filter(m=>m && m!==o.mobil))]; let pilihanLain=mobils.filter(m=>m!==o.mobil); let urutan=[...mobilHariIni, ...pilihanLain.filter(m=>!mobilHariIni.includes(m))]; if(urutan.length===0) urutan=[...mobils]; let sel=document.getElementById('splitMobil'); sel.innerHTML=`<option value="">🛒</option>`+urutan.map(m=>`<option value="${esc(m)}">🚛 ${esc(m)}</option>`).join(''); sel.value=mobilHariIni.length>0?mobilHariIni[0]:(urutan[0]||'');
   let kabehMobil=['',...urutan];
@@ -1533,7 +1541,7 @@ function konfirmasiSplit(){ if(!splitTarget) return; let qtyPindah=parseFloat(do
 function bukaPilihMobil(orderId){ let o=orders.find(x=>x.id===orderId); if(!o) return; activeOrderId=orderId; document.getElementById('judulMobil').textContent='Pilih Mobil Utama - '+o.toko; document.getElementById('listPilihMobil').innerHTML=`<button class="btnGray" style="text-align:left;font-size:22px" onclick="pilihMobil('')">🛒 ${o.mobil===''?'✓':''}</button>`+mobils.map(m=>`<button class="btnGray" style="text-align:left" onclick="pilihMobil('${escAtr(m)}' )">🚛 ${esc(m)} ${o.mobil===m?'✓':''}</button>`).join(''); document.getElementById('modalMobil').classList.add('show'); }
 function closeModalMobil(){ document.getElementById('modalMobil').classList.remove('show'); }
 function pilihMobil(namaMobil){ let o=orders.find(x=>x.id===activeOrderId); if(o){ o.mobil=namaMobil; setLastMobil(namaMobil); } closeModalMobil(); renderOrder(true); }
-async function hapusOrder(orderId){ let _o=orders.find(o=>o.id===orderId); if(_o&&typeof beresTanggal!=='undefined'&&beresTanggal[_o.tanggal]){ alert('Tanggal ini sudah BERES. Order tidak bisa dihapus. Batalkan beres dulu di Rekap.'); return; } if(!await tanya('Hapus order ini?')) return; if(_o) catatLogEdit('hapus',_o,'order dihapus'); orders=orders.filter(o=>o.id!==orderId); renderOrder(true); renderRekap(); }
+async function hapusOrder(orderId){ let _o=orders.find(o=>o.id===orderId); if(_o&&typeof beresTanggal!=='undefined'&&beresTanggal[_o.tanggal]){ alert('Tanggal ini sudah BERES. Order tidak bisa dihapus. Batalkan beres dulu di Rekap.'); return; } if(!await tanya('Hapus order ini?')) return; if(_o) catatLogEdit('hapus',_o,'order dihapus'); catatNomorBebas(_o); orders=orders.filter(o=>o.id!==orderId); renderOrder(true); renderRekap(); }
 function onCariPelangganBaru(input){
   let v=input.value.trim();
   pelangganTerpilihIdx=-1; pelangganTerpilihLabel="";
@@ -1693,6 +1701,14 @@ function onTokoCardBlur(input, orderId){
 }
 
 
+/* v5.55: nomor nota sing dibusak — diisi maneh mung kanggo tanggal nota sing padha */
+function kunciNomorBebas(){ return 'nomorBebas55_'+(window.__namaSesi||'umum'); }
+function bacaNomorBebas(){ try{ return JSON.parse(localStorage.getItem(kunciNomorBebas())||'[]'); }catch(e){ return []; } }
+function catatNomorBebas(o){
+  if(!o||!o.tanggal) return; let n=skorNota(o.kodeOrder); if(n>=9999) return;
+  let l=bacaNomorBebas().filter(x=>!(x.tgl===o.tanggal&&x.n===n)); l.push({tgl:o.tanggal,n:n});
+  try{ localStorage.setItem(kunciNomorBebas(),JSON.stringify(l.slice(-200))); }catch(e){}
+}
 function nextKodeOrder(tgl){
   let romawi=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][parseInt(tgl.slice(5,7))-1]||'?';
   let bulan=tgl.slice(0,7);
@@ -1702,7 +1718,9 @@ function nextKodeOrder(tgl){
     let n=skorNota(o.kodeOrder);
     if(n<9999 && n>max) max=n;
   });
-  return romawi+'-'+(max+1);
+  let kanggo=new Set(orders.filter(o=>o.tanggal&&o.tanggal.slice(0,7)===bulan).map(o=>skorNota(o.kodeOrder)));
+  let bolong=bacaNomorBebas().filter(x=>x.tgl===tgl&&!kanggo.has(x.n)).map(x=>x.n).sort((a,b)=>a-b);
+  return romawi+'-'+(bolong.length?bolong[0]:max+1);
 }
 
 function tambahOrderBaru(){
@@ -1953,12 +1971,12 @@ function renderRekap(){
     head.addEventListener('contextmenu',e=>e.preventDefault());
     head.addEventListener('pointerdown',e=>{
       beresJalan=false; head.classList.add('tekan');
-      timer=setTimeout(()=>{ beresJalan=true; head.classList.remove('tekan'); tandaiBeresTanggal(head.dataset.tgl); },820);
+      timer=setTimeout(()=>{ if(window.__gestur.geser){ head.classList.remove('tekan'); return; } beresJalan=true; head.classList.remove('tekan'); tandaiBeresTanggal(head.dataset.tgl); },820);
     });
     let lepas=()=>{
       if(timer){ clearTimeout(timer); timer=null; }
       head.classList.remove('tekan');
-      if(!beresJalan){ let h=head.dataset.tgl; rekapTerbuka[h]=!rekapTerbuka[h]; renderRekap(); }
+      if(!beresJalan&&!window.__gestur.geser){ let h=head.dataset.tgl; rekapTerbuka[h]=!rekapTerbuka[h]; renderRekap(); }
     };
     head.addEventListener('pointerup',lepas);
     head.addEventListener('pointercancel',()=>{ if(timer)clearTimeout(timer); timer=null; head.classList.remove('tekan'); });
@@ -1968,15 +1986,15 @@ function renderRekap(){
     let timer=null;
     chip.addEventListener('contextmenu',e=>e.preventDefault());
     chip.addEventListener('pointerdown',e=>{ e.stopPropagation();
-      timer=setTimeout(()=>siklusBayar(+chip.dataset.id),600); });
+      timer=setTimeout(()=>{ if(!window.__gestur.geser) siklusBayar(+chip.dataset.id); },600); });
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>chip.addEventListener(ev,()=>{ if(timer){clearTimeout(timer);timer=null;} }));
     chip.addEventListener('click',e=>e.preventDefault());
   });
   document.querySelectorAll('.rekapCard').forEach(card=>{
-    let x0=null,dx=0;
-    card.addEventListener('pointerdown',e=>{ if(e.target.closest('.chipBayar')||e.target.closest('.tagihan.kredit')) return; x0=e.clientX; dx=0; card.setPointerCapture(e.pointerId); });
-    card.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0; if(Math.abs(dx)>6) card.style.transform='translateX('+Math.max(-110,Math.min(110,dx))+'px)'; });
-    let lepas=()=>{ if(x0===null) return; let id=+card.dataset.id; x0=null; card.style.transition='transform .18s'; card.style.transform='';
+    let x0=null,y0=0,dx=0,arah=null;
+    card.addEventListener('pointerdown',e=>{ if(e.target.closest('.chipBayar')||e.target.closest('.tagihan.kredit')) return; x0=e.clientX; y0=e.clientY; dx=0; arah=null; card.setPointerCapture(e.pointerId); });
+    card.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0; let dy=e.clientY-y0; if(!arah&&Math.hypot(dx,dy)>10) arah=Math.abs(dx)>Math.abs(dy)*1.5?'x':'y'; if(arah==='x') card.style.transform='translateX('+Math.max(-110,Math.min(110,dx))+'px)'; });
+    let lepas=e=>{ if(x0===null) return; if(e.type!=='pointerup'||arah!=='x') dx=0; let id=+card.dataset.id; x0=null; card.style.transition='transform .18s'; card.style.transform='';
       if(dx>70) setTimeout(()=>setBayar(id,'transfer'),120);
       else if(dx<-70) setTimeout(()=>setBayar(id,'kredit'),120);
       dx=0; };
@@ -2633,7 +2651,7 @@ function resetProfil(){ profil={...profilDefault}; document.getElementById('inpu
 // lawang rahasia: pencet suwe 4 detik ing tulisan cilik ngisor menu, tanpa tandha apa-apa
 (function(){
   let el=document.getElementById('drawerFoot'),timer=null;
-  let wiwit=e=>{ e.preventDefault(); clearTimeout(timer); timer=setTimeout(()=>{ showPage('rahasia'); },4000); };
+  let wiwit=e=>{ e.preventDefault(); clearTimeout(timer); timer=setTimeout(()=>{ if(!window.__gestur.geser) showPage('rahasia'); },4000); };
   let batal=()=>clearTimeout(timer);
   el.addEventListener('pointerdown',wiwit);
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,batal));
@@ -3552,7 +3570,7 @@ async function kirimAntrean(manual){ /* v5.53 ADMIN LIHAT SAJA */ try{ var _ss55
     if(!sales){ lagiKirim=false; if(typeof gambarIkonSync==='function') gambarIkonSync(); return; } /* v5.53-fix2: tanpa jeneng sesi, ORA kirim — dilarang gawe baris sales='Sales' */
     let hdr={'apikey':configSync.key,'Authorization':'Bearer '+configSync.key,'Content-Type':'application/json'};
     let masterKirim=daftar.filter(o=>String(o.id)==='__master__');
-    let orderKirim=daftar.filter(o=>String(o.id)!=='__master__');
+    let orderKirim=daftar.filter(o=>String(o.id)!=='__master__').sort((a,b)=>(b._hapus?1:0)-(a._hapus?1:0));
     if(masterKirim.length){
       let r=await fetch(configSync.url+'/rest/v1/orders_sync?on_conflict=sales,id',{
         method:'POST',headers:Object.assign({},hdr,{'Prefer':'resolution=merge-duplicates'}),
@@ -3629,7 +3647,7 @@ async function tarikDataPartner(){
         return; }
       let lokal=orders.find(o=>String(o.id)===String(row.id));
       if(d._hapus){
-        if(lokal){ orders=orders.filter(o=>String(o.id)!==String(row.id)); adaBaru=true; }
+        if(lokal){ catatNomorBebas(lokal); orders=orders.filter(o=>String(o.id)!==String(row.id)); adaBaru=true; }
         hashTerkirim[row.id]=JSON.stringify(typeof saringOrderHarga==='function'?saringOrderHarga(d):d); __versiDasar[String(row.id)]=d.versi||0; simpenVersiDasar(); return;
       }
       if(!lokal){ orders.push(d); hashTerkirim[row.id]=JSON.stringify(typeof saringOrderHarga==='function'?saringOrderHarga(d):d); __versiDasar[String(row.id)]=d.versi||0; simpenVersiDasar(); adaBaru=true; }
@@ -4218,7 +4236,7 @@ function pasangTekanLamaTeksNota(){ let card=document.getElementById('cardTeksNo
   head.addEventListener('pointerdown',function(){ berhasil=false;
     t2=setTimeout(function(){ head.style.transition='background 2s linear';
       head.style.background=hargaAktif()?'linear-gradient(135deg,#111,#000)':''; },2000);
-    t4=setTimeout(function(){ berhasil=true;
+    t4=setTimeout(function(){ if(window.__gestur.geser){ batal(); return; } berhasil=true;
       setKunciCetak(hargaAktif());
       if(navigator.vibrate) navigator.vibrate(120);
       terapkanWarnaCardTeksNota();
@@ -4699,7 +4717,7 @@ setTimeout(cekArsipWulan,4000); setInterval(cekArsipWulan,3600e3);
   function hardAnti(el){
     if(!el || el.tagName!=='INPUT' && el.tagName!=='TEXTAREA') return;
     try{
-      el.setAttribute('autocomplete', (el.type==='password'?'new-password':'one-time-code'));
+      el.setAttribute('autocomplete','one-time-code');
       el.setAttribute('autocorrect','off');
       el.setAttribute('autocapitalize','off');
       el.setAttribute('spellcheck','false');
