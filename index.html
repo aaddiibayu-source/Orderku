@@ -1367,10 +1367,12 @@ function renderOrder(force){ terapkanHurufKode();
     return `<div class="orderCard kosong ${isEdit?'editing':''}" data-card="${o.id}">
       <div class="orderHead plain" onclick="fokusTokoCard(${o.id})">
         <div class="orderHeadLeft" style="flex:1">
-          <input class="tokoKosong" type="search" name="toko-order-x" inputmode="search" placeholder="Ketik nama toko..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" data-1p-ignore="true"
+          <input type="text" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;opacity:0;height:0;width:0;border:0;padding:0;margin:0;left:-9999px" value="">
+          <input type="password" tabindex="-1" aria-hidden="true" autocomplete="current-password" style="position:absolute;opacity:0;height:0;width:0;border:0;padding:0;margin:0;left:-9999px" value="">
+          <input class="tokoKosong" type="search" name="xtoko" inputmode="search" placeholder="Ketik nama toko..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" data-1p-ignore="true" role="presentation"
             value="${esc(draft)}"
             oninput="window.__tokoDraft={id:${o.id},v:this.value};onCariTokoCard(this,${o.id})"
-            onfocus="this.removeAttribute('readonly');onCariTokoCard(this,${o.id})"
+            onfocus="var t=this;setTimeout(function(){t.removeAttribute('readonly');},50);onCariTokoCard(this,${o.id})"
             onkeydown="onTokoCardKey(event,${o.id})"
             onblur="onTokoCardBlur(this,${o.id})"
             readonly>
@@ -4686,7 +4688,7 @@ setTimeout(cekArsipWulan,4000); setInterval(cekArsipWulan,3600e3);
   function hardAnti(el){
     if(!el || el.tagName!=='INPUT' && el.tagName!=='TEXTAREA') return;
     try{
-      el.setAttribute('autocomplete','off');
+      el.setAttribute('autocomplete', (el.type==='password'?'new-password':'one-time-code'));
       el.setAttribute('autocorrect','off');
       el.setAttribute('autocapitalize','off');
       el.setAttribute('spellcheck','false');
