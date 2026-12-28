@@ -457,7 +457,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   <button class="drawerItem" id="drawer-backup" onclick="backupSaiki()" style="display:none;color:#92400e;font-weight:800"><span>●</span>BACKUP</button>
   <button class="drawerItem" id="drawer-pengaturan" onclick="showPage('pengaturan')"><span>⚙️</span>PENGATURAN</button>
   <button class="drawerItem" id="drawer-logout" onclick="gantiSalesDevice()" style="margin-top:auto;color:#dc2626"><span>🚪</span><span style="width:auto;font-size:16px">LOGOUT</span><small id="namaLogout" style="margin-left:auto;color:#888;font-weight:600"></small></button>
-  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.57</div>
+  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.59</div>
 </div>
 <div class="page active" id="page-order">
   <div class="wrap">
@@ -639,6 +639,7 @@ async function simpanPolaSales(){
     <div class="barisBayar"><b style="font-size:18px"><span class='ikAdm'><svg viewBox='0 0 24 24'><path d='M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z'/><path d='M9 7h6M9 11h6M9 15h4'/></svg></span> Nota</b>
       <small style="color:var(--muted);display:block;margin-top:2px">Cetak Nota MBS • <b id="infoLembarMBS">0 lembar</b></small>
       <select id="mobilNotaMBS" class="pilihMobilAdmin" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:14px;background:var(--inputBg);color:var(--text);margin-top:8px"></select>
+      <button type="button" id="btnCetakSatu" onclick="ubahCetakSatu()" style="width:100%;margin-top:8px;padding:11px;border:none;border-radius:10px;color:#fff;font-weight:800;font-size:14px;cursor:pointer"></button>
       <button class="btnGreen" style="width:100%;margin-top:10px;padding:14px" onclick="printSemuaNotaA6Admin('mbs')"><span class='ikAdm'><svg viewBox='0 0 24 24'><path d='M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z'/><path d='M9 7h6M9 11h6M9 15h4'/></svg></span> CETAK SEMUA NOTA MBS</button>
       <small style="color:var(--muted);display:block;margin:12px 0 8px">Atau pilih pelanggan:</small>
       <div id="listCetak"></div><div id="detailPelangganNota"></div></div>
@@ -1528,7 +1529,7 @@ function konfirmasiSplit(){ if(!splitTarget) return; let qtyPindah=parseFloat(do
 function bukaPilihMobil(orderId){ let o=orders.find(x=>x.id===orderId); if(!o) return; activeOrderId=orderId; document.getElementById('judulMobil').textContent='Pilih Mobil Utama - '+o.toko; document.getElementById('listPilihMobil').innerHTML=`<button class="btnGray" style="text-align:left;font-size:22px" onclick="pilihMobil('')">🛒 ${o.mobil===''?'✓':''}</button>`+mobils.map(m=>`<button class="btnGray" style="text-align:left" onclick="pilihMobil('${escAtr(m)}' )">🚛 ${esc(m)} ${o.mobil===m?'✓':''}</button>`).join(''); document.getElementById('modalMobil').classList.add('show'); }
 function closeModalMobil(){ document.getElementById('modalMobil').classList.remove('show'); }
 function pilihMobil(namaMobil){ let o=orders.find(x=>x.id===activeOrderId); if(o){ o.mobil=namaMobil; setLastMobil(namaMobil); } closeModalMobil(); renderOrder(true); }
-async function hapusOrder(orderId){ let _o=orders.find(o=>o.id===orderId); if(_o&&typeof beresTanggal!=='undefined'&&beresTanggal[_o.tanggal]){ alert('Tanggal ini sudah BERES. Order tidak bisa dihapus. Batalkan beres dulu di Rekap.'); return; } if(!await tanya('Hapus order ini?')) return; if(_o) catatLogEdit('hapus',_o,'order dihapus'); catatNomorBebas(_o); orders=orders.filter(o=>o.id!==orderId); renderOrder(true); renderRekap(); }
+async function hapusOrder(orderId){ let _o=orders.find(o=>o.id===orderId); if(_o&&typeof beresTanggal!=='undefined'&&beresTanggal[_o.tanggal]){ alert('Tanggal ini sudah BERES. Order tidak bisa dihapus. Batalkan beres dulu di Rekap.'); return; } if(!await tanya('Hapus order ini?')) return; if(_o) catatLogEdit('hapus',_o,'order dihapus'); catatNomorBebas(_o); catatHapusSengaja(orderId); orders=orders.filter(o=>o.id!==orderId); renderOrder(true); renderRekap(); }
 function onCariPelangganBaru(input){
   let v=input.value.trim();
   pelangganTerpilihIdx=-1; pelangganTerpilihLabel="";
@@ -1641,7 +1642,7 @@ function pilihTokoCard(i, orderId){
   // pengaman merge
   let existing=orders.find(x=>x.id!==orderId && x.tanggal===o.tanggal && (x.toko||'').trim().toLowerCase()===(p.toko||'').trim().toLowerCase() && (x.alamat||'').trim().toLowerCase()===(p.alamat||'').trim().toLowerCase());
   if(existing){
-    orders=orders.filter(x=>x.id!==orderId);
+    catatHapusSengaja(orderId); orders=orders.filter(x=>x.id!==orderId);
     window.__tokoDraft=null;
     hideAutoPelanggan();
     editingOrderId=existing.id;
@@ -1690,6 +1691,10 @@ function onTokoCardBlur(input, orderId){
 
 /* v5.55: nomor nota sing dibusak — diisi maneh mung kanggo tanggal nota sing padha */
 function kunciNomorBebas(){ return 'nomorBebas55_'+(window.__namaSesi||'umum'); }
+/* v5.58: daftar nota sing sengaja dibusak. Nota sing "ilang" saka HP tanpa dibusak ORA diapus neng server */
+function kunciHapusSengaja(){ return 'hapusSengaja58_'+(window.__namaSesi||'umum'); }
+function bacaHapusSengaja(){ try{ return JSON.parse(localStorage.getItem(kunciHapusSengaja())||'[]'); }catch(e){ return []; } }
+function catatHapusSengaja(id){ let l=bacaHapusSengaja(); l.push(String(id)); try{ localStorage.setItem(kunciHapusSengaja(),JSON.stringify(l.slice(-500))); }catch(e){} }
 function bacaNomorBebas(){ try{ return JSON.parse(localStorage.getItem(kunciNomorBebas())||'[]'); }catch(e){ return []; } }
 function catatNomorBebas(o){
   if(!o||!o.tanggal) return; let n=skorNota(o.kodeOrder); if(n>=9999) return;
@@ -2341,7 +2346,8 @@ function renderCetak(){ let sel=document.getElementById('mobilCetak'); let kini=
   let pilihLama=(document.getElementById('pilihPelangganNota')||{}).value||(document.getElementById('pilihPelangganNotaF4')||{}).value||'';
   let listMBS=list.filter(o=>!pakaiF4(o)), listF4=list.filter(o=>pakaiF4(o));
   isiPilihMobilAdmin(el.value,list,listMBS,listF4);
-  let im=document.getElementById('infoLembarMBS'); if(im) im.textContent=lembarNota(listMBS)+' lembar ('+listMBS.length+' nota)';
+  gambarTombolSatu(); let cetakMBS=saringNotaMBS(listMBS), lewat=listMBS.length-cetakMBS.length;
+  let im=document.getElementById('infoLembarMBS'); if(im) im.textContent=lembarNota(cetakMBS)+' lembar ('+cetakMBS.length+' nota'+(lewat?', '+lewat+' dilewati':'')+')';
   let i4=document.getElementById('infoLembarF4'); if(i4) i4.textContent=lembarNota(listF4)+' lembar ('+listF4.length+' nota)';
   let buatPilih=(arr,idSel)=>arr.length
     ? '<select id="'+idSel+'" onchange="tampilPelangganNota(this.value)" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px;background:var(--inputBg);color:var(--text);font-weight:700">'
@@ -2403,6 +2409,14 @@ function htmlNotaPrint(o){ let items=o.items.filter(it=>(it.nama||'').trim()||pa
     +((profil.teksWABawah||'').trim()?'<br><br>'+profil.teksWABawah.trim():'')+'</div>'; }
 function cetakHTML(html){ document.getElementById('areaPrint').innerHTML=html; setTimeout(()=>window.print(),80); }
 function printNota(id){ let o=orders.find(x=>x.id===id); if(!o) return; if(cetakA6.mode==='a6') cetakA6HTML(htmlNotaDobel(o)); else if(cetakA6.mode==='escpos') kirimEscpos(escposNota(o)); else cetakHTML(htmlNotaPrint(o)); }
+/* v5.58 ADMIN: nota isi 1 pcs (total qty = 1) oleh dilewati pas CETAK SEMUA NOTA MBS */
+function kunciCetakSatu(){ let e=document.getElementById('admSales'); return 'cetakNota1_'+((e&&e.value)||''); }
+function cetakSatuAktif(){ try{ return localStorage.getItem(kunciCetakSatu())!=='off'; }catch(e){ return true; } }
+function notaSatuPcs(o){ return (o.items||[]).reduce((t,it)=>t+((it.nama||'').trim()?parseFloat(it.qty||0)||0:0),0)===1; }
+function saringNotaMBS(list){ return cetakSatuAktif()?list:list.filter(o=>!notaSatuPcs(o)); }
+function gambarTombolSatu(){ let b=document.getElementById('btnCetakSatu'); if(!b) return; let on=cetakSatuAktif();
+  b.textContent='Nota MBS 1 barang: '+(on?'ON (dicetak)':'OFF (dilewati)'); b.style.background=on?'#16a34a':'#6b7280'; }
+function ubahCetakSatu(){ try{ localStorage.setItem(kunciCetakSatu(),cetakSatuAktif()?'off':'on'); }catch(e){} renderCetak(); }
 function notaTanggalCetak(){ let tgl=document.getElementById('tanggalCetak').value||todayStr();
   return {tgl,list:orders.filter(o=>o.tanggal===tgl).sort((a,b)=>skorNota(a.kodeOrder)-skorNota(b.kodeOrder))}; }
 function printSemuaNota(){ let {list}=notaTanggalCetak();
@@ -3013,7 +3027,7 @@ Object.keys(antreanSync).forEach(function(id){ if(id==='__master__') return; let
     if(hashTerkirim[o.id]!==h && JSON.stringify(antreanSync[o.id])!==h){ o._upd=Date.now(); ok._upd=o._upd; ok.versi=(__versiDasar[String(o.id)]||0)+1; o.versi=ok.versi; antreanSync[o.id]=JSON.parse(JSON.stringify(ok)); berubah=true; if(_siapSebelum) catatLogEdit('edit',ok,'order diedit'); } });
   Object.keys(hashTerkirim).forEach(function(id){
     if(id==='__master__') return;
-    if(!orders.find(o=>String(o.id)===String(id)) && !antreanSync[id]){
+    if(!orders.find(o=>String(o.id)===String(id)) && !antreanSync[id] && bacaHapusSengaja().includes(String(id))){
       let lama={}; try{ lama=JSON.parse(hashTerkirim[id]); }catch(e){}
       if(!lama._hapus&&lama.tanggal&&lama.tanggal>=new Date(Date.now()-7*864e5).toISOString().slice(0,10)){ antreanSync[id]={id:isNaN(id)?id:Number(id),tanggal:lama.tanggal||'',_hapus:true,_upd:Date.now()}; berubah=true; }
     } });
@@ -4284,6 +4298,7 @@ async function printSemuaNotaA6Admin(jenis){ await muatSingkatan(); let {list}=n
   let pilihMobil=selMobil?selMobil.value:'';
   if(pilihMobil&&pilihMobil!=='__GABUNG__') list=list.filter(o=>(o.mobil||'__BELUM__')===pilihMobil);
   list=list.filter(o=>jenis==='f4'?pakaiF4(o):!pakaiF4(o));
+  if(jenis!=='f4'){ let ana=list.length; list=saringNotaMBS(list); if(ana&&!list.length){ alert('Semua nota MBS tanggal ini cuma 1 barang, dan tombolnya OFF.'); return; } }
   if(!list.length){ alert(jenis==='f4'?'Tidak ada nota F4 tanggal ini.':'Tidak ada nota MBS tanggal ini.'); return; }
   if(window.__kunciCetakAdmin){ alert('Cetak Nota Unavailable!'); return; }
   if(list.some(o=>(o.items||[]).some(it=>(it.nama||'').trim()&&(it.harga===''||it.harga===null||it.harga===undefined)))){ alert('Cetak Nota Unavailable!'); return; }
@@ -4305,13 +4320,44 @@ function pilihSalesAdmin(nama){
   ambilDataSales(true);
 }
 let admHashTerakhir='';
+/* v5.59 ADMIN HEMAT EGRESS: unduh kabeh pisan, sabanjure mung sing updated_at-e owah */
+let admSimpanan={sales:'',baris:{},sejak:0}, admTandaPungkasan='';
+async function admJupuk(q){ let r=await fetch(configAdm.url+'/rest/v1/orders_sync?'+q,{headers:admHeaders()}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+async function admBarisSales(sales,kabeh){
+  let dasar='sales=eq.'+encodeURIComponent(sales), c=admSimpanan, anyar;
+  if(kabeh||c.sales!==sales||!c.sejak){
+    anyar=await admJupuk(dasar+'&select=id,tanggal,data,updated_at&limit=5000'); c={sales:sales,baris:{},sejak:0};
+  }else{
+    // 1) dhaptar entheng (id + wektu), 2) isine mung sing pancen owah
+    let sejak=new Date(c.sejak-60000).toISOString();
+    let daftar=await admJupuk(dasar+'&or=(updated_at.gte.'+sejak+',id.eq.__master__)&select=id,updated_at&limit=5000');
+    let ids=daftar.filter(x=>!c.baris[x.id]||c.baris[x.id].updated_at!==x.updated_at).map(x=>x.id); anyar=[];
+    for(let i=0;i<ids.length;i+=100){ anyar=anyar.concat(await admJupuk(dasar+'&id=in.('+ids.slice(i,i+100).map(x=>encodeURIComponent('"'+x+'"')).join(',')+')&select=id,tanggal,data,updated_at')); }
+    c={sales:sales,baris:Object.assign({},c.baris),sejak:c.sejak};
+  }
+  anyar.forEach(x=>{ c.baris[x.id]=x; if(x.id!=='__master__') c.sejak=Math.max(c.sejak,Date.parse(x.updated_at)||0); }); /* jam master saka HP, ora dienggo patokan */
+  admSimpanan=c; return Object.keys(c.baris).sort().map(k=>c.baris[k]);
+}
+/* cek cilik saben 15 detik: ana sing owah opo ora */
+async function admCekOwah(){
+  if(admCekOwah.sibuk) return; admCekOwah.sibuk=true;
+  try{
+    let [a,b]=await Promise.all([admJupuk('select=sales,id,updated_at&id=neq.__master__&order=updated_at.desc&limit=1'),admJupuk('select=sales,updated_at&id=eq.__master__&order=sales')]);
+    let tanda=JSON.stringify([a,b,document.getElementById('admSales').value]);
+    if(tanda!==admTandaPungkasan){
+      await muatDaftarSales();
+      let ok=document.getElementById('admSales').value?await ambilDataSales(false):true;
+      if(ok!==false) admTandaPungkasan=tanda;
+    }
+  }catch(e){}
+  admCekOwah.sibuk=false;
+}
 async function ambilDataSales(manual){ simpanConfigAdm();
   let sales=document.getElementById('admSales').value||configAdm.sales;
   if(!configAdm.url||!configAdm.key||!sales){ if(manual) admTeks('Isi URL, Anon Key, lalu klik 🔄 Sales dan pilih salesnya.'); return; }
   setIkonTarik('🔄','#fef9c3','Menarik data '+sales+'...');
-  try{ let r=await fetch(configAdm.url+'/rest/v1/orders_sync?sales=eq.'+encodeURIComponent(sales)+'&select=id,tanggal,data&limit=5000',{headers:admHeaders()});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    let rows=await r.json();
+  try{ let rows=await admBarisSales(sales,manual);
+    if((document.getElementById('admSales').value||configAdm.sales)!==sales) return false; /* sales wis diganti pas lagi ngunduh */
     let _hs=JSON.stringify(rows.map(x=>x.id+':'+JSON.stringify(x.data))), hash=0; for(let _i=0;_i<_hs.length;_i++) hash=((hash<<5)-hash+_hs.charCodeAt(_i))|0; hash=String(hash);
     if(hash===admHashTerakhir&&!manual) return;
     admHashTerakhir=hash;
@@ -4329,7 +4375,7 @@ async function ambilDataSales(manual){ simpanConfigAdm();
     let belum=orders.filter(o=>o.tanggal===el.value&&!admSudahCetak[sales+'|'+o.id]).length;
     setIkonTarik('🔄','#dcfce7','Ditarik • '+orders.filter(o=>o.tanggal===el.value).length+' nota tanggal ini • '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' • klik ikon untuk menarik lagi');
     admTeks('● '+sales+': '+orders.length+' order masuk. Tanggal '+el.value+': '+belum+' nota belum tercetak.');
-  }catch(e){ setIkonTarik('🔄','#fee2e2','Gagal menarik data. Klik ikon untuk coba lagi.'); admTeks('Gagal ambil data: '+e.message); } }
+  }catch(e){ setIkonTarik('🔄','#fee2e2','Gagal menarik data. Klik ikon untuk coba lagi.'); admTeks('Gagal ambil data: '+e.message); return false; } }
 function tandaiBelumCetak(){
   ['pilihPelangganNota','pilihPelangganNotaF4'].forEach(i=>{ let sel=document.getElementById(i); if(sel&&sel.value) tampilPelangganNota(sel.value); });
 }
@@ -4341,7 +4387,7 @@ let printNotaAsli=printNota;
 printNota=function(id){ let o=orders.find(x=>x.id===id); if(o) catatTercetak([o]); printNotaAsli(id); };
 let printSemuaNotaAsli=printSemuaNota;
 printSemuaNota=function(){ catatTercetak(notaTanggalCetak().list); printSemuaNotaAsli(); };
-setInterval(()=>{ if(configAdm.realtime&&window.__ADMIN_CETAK){ muatDaftarSales(); if(document.getElementById('admSales').value) ambilDataSales(false); } },15000);
+setInterval(()=>{ if(configAdm.realtime&&window.__ADMIN_CETAK&&!document.hidden) admCekOwah(); },15000);
 window.addEventListener('load',function(){
   samakanConfigAdm();
   document.getElementById('admUrl').value=configAdm.url||'';
