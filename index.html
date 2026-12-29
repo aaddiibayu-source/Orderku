@@ -499,7 +499,7 @@ setTimeout(tutup,MAKS);})();
   <button class="drawerItem" id="drawer-backup" onclick="backupSaiki()" style="display:none;color:#92400e;font-weight:800"><span>●</span>BACKUP</button>
   <button class="drawerItem" id="drawer-pengaturan" onclick="showPage('pengaturan')"><span>⚙️</span>PENGATURAN</button>
   <button class="drawerItem" id="drawer-logout" onclick="gantiSalesDevice()" style="margin-top:auto;color:#dc2626"><span>🚪</span><span style="width:auto;font-size:16px">LOGOUT</span><small id="namaLogout" style="margin-left:auto;color:#888;font-weight:600"></small></button>
-  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.60</div>
+  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.61</div>
 </div>
 <div class="page active" id="page-order">
   <div class="wrap">
@@ -1406,7 +1406,7 @@ function renderOrder(force){ terapkanHurufKode();
     let isEdit=editingOrderId===o.id;
     let labelMobil=labelMobilOrder(o);
     let draft=(window.__tokoDraft && window.__tokoDraft.id===o.id)?window.__tokoDraft.v:"";
-    return `<div class="orderCard kosong ${isEdit?'editing':''}" data-card="${o.id}">${window.bolehTempelWA&&window.bolehTempelWA()?`<div class="barisWA"><button class="btnWA" onclick="bukaTempelWA(${o.id})">📋 Tempel WA</button></div>`:''}
+    return `<div class="orderCard kosong ${isEdit?'editing':''}" data-card="${o.id}">
       <div class="orderHead plain" onclick="fokusTokoCard(${o.id})">
         <div class="orderHeadLeft" style="flex:1">
           <input class="tokoKosong" type="search" name="xtoko" inputmode="search" placeholder="Ketik nama toko..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" data-1p-ignore="true" role="presentation"
@@ -1423,7 +1423,7 @@ function renderOrder(force){ terapkanHurufKode();
       </div>
     </div>`;
   }
-  let total=hitungTotal(o); let isEdit=editingOrderId===o.id; let labelMobil=labelMobilOrder(o); let isSplitOrder=labelMobil.includes("+"); let headCls=theme.gradient?"orderHead grad":"orderHead plain"; let rows=o.items.map((it,ii)=>{ let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0); let isSplitItem=(it.splitQty && parseFloat(it.splitQty)>0) || (it.mobil && it.mobil!==o.mobil); return `<div class="orderRow" data-order="${o.id}" data-idx="${ii}"><input autocomplete="off" autocorrect="off" spellcheck="false" class="qty ${isSplitItem?'qtySplit':''}" type="number" inputmode="numeric" placeholder="" value="${it.qty===""||it.qty===null||it.qty===undefined?"":it.qty}" oninput="ubahItem(this,${o.id},${ii},'qty')" oncontextmenu="return false" onmousedown="mulaiLongPress(${o.id},${ii})" onmouseup="batalLongPress()" onmouseleave="batalLongPress()" ontouchstart="mulaiLongPress(${o.id},${ii})" ontouchend="batalLongPress()"><input type="search" inputmode="text" enterkeyhint="next" class="nama" value="${esc(it.nama||"")}" placeholder="kode barang" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" name="kode-brg" oninput="onNamaInput(this,${o.id},${ii})" onblur="onNamaBlur(${o.id},${ii})" onfocus="onNamaFocus(this,${o.id},${ii})"><input autocomplete="off" autocorrect="off" spellcheck="false" class="harga" type="text" inputmode="numeric" placeholder="" value="${it.harga===""||it.harga===null||it.harga===undefined?"":fmt(it.harga)}" oninput="titikLangsung(this);ubahItem(this,${o.id},${ii},'harga')"><input class="tabNew" tabindex="0" aria-hidden="true" onfocus="tabKeBarisBerikutnya(${o.id},${ii})"><div class="subtotal">${sub?fmt(sub):""}</div></div>`; }).join(''); return `<div class="${pernahKredit(o)?'pernahKredit ':''}orderCard ${isEdit?'editing':''}" data-card="${o.id}"><div class="${headCls}" onclick="toggleEditOrder(${o.id})"><div class="orderHeadLeft"><b>${esc(o.toko)}</b><small>${esc(o.alamat)}</small></div><div class="orderHeadCenter"><button class="btnMobil ${isSplitOrder?'split':(o.mobil?'terpilih':'')}" onclick="event.stopPropagation();bukaPilihMobil(${o.id})">${labelMobil}</button></div><div class="orderHeadRight"><div class="kodeOrder">${esc(o.kodeOrder)}</div><button class="btnX" onclick="event.stopPropagation();hapusOrder(${o.id})">✕</button></div></div>${rows}<div class="orderTotalRow" onclick="selesaiEditOrder(${o.id})"><div style="display:flex;align-items:center;gap:6px"><b>Total</b><button class="btnStrukOrder" title="Cetak struk gambar" onclick="event.stopPropagation();bukaNotaGambar(${o.id})">📚</button></div><div style="display:flex;align-items:center"><span class="totalAngka">${total?fmt(total):""}</span><button class="btnPlusTotal" onclick="event.stopPropagation();tambahItem(${o.id})">+</button></div></div></div>`; }).join('');
+  let total=hitungTotal(o); let isEdit=editingOrderId===o.id; let labelMobil=labelMobilOrder(o); let isSplitOrder=labelMobil.includes("+"); let headCls=theme.gradient?"orderHead grad":"orderHead plain"; let rows=o.items.map((it,ii)=>{ let sub=parseFloat(it.qty||0)*parseFloat(it.harga||0); let isSplitItem=(it.splitQty && parseFloat(it.splitQty)>0) || (it.mobil && it.mobil!==o.mobil); return `<div class="orderRow" data-order="${o.id}" data-idx="${ii}"><input autocomplete="off" autocorrect="off" spellcheck="false" class="qty ${isSplitItem?'qtySplit':''}" type="number" inputmode="numeric" placeholder="" value="${it.qty===""||it.qty===null||it.qty===undefined?"":it.qty}" oninput="ubahItem(this,${o.id},${ii},'qty')" oncontextmenu="return false" onmousedown="mulaiLongPress(${o.id},${ii})" onmouseup="batalLongPress()" onmouseleave="batalLongPress()" ontouchstart="mulaiLongPress(${o.id},${ii})" ontouchend="batalLongPress()"><input type="search" inputmode="text" enterkeyhint="next" class="nama" value="${esc(it.nama||"")}" placeholder="kode barang" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" name="kode-brg" oninput="onNamaInput(this,${o.id},${ii})" onblur="onNamaBlur(${o.id},${ii})" onfocus="onNamaFocus(this,${o.id},${ii})"><input autocomplete="off" autocorrect="off" spellcheck="false" class="harga" type="text" inputmode="numeric" placeholder="" value="${it.harga===""||it.harga===null||it.harga===undefined?"":fmt(it.harga)}" oninput="titikLangsung(this);ubahItem(this,${o.id},${ii},'harga')"><input class="tabNew" tabindex="0" aria-hidden="true" onfocus="tabKeBarisBerikutnya(${o.id},${ii})"><div class="subtotal">${sub?fmt(sub):""}</div></div>`; }).join(''); return `<div class="${pernahKredit(o)?'pernahKredit ':''}orderCard ${isEdit?'editing':''}" data-card="${o.id}"><div class="${headCls}" onclick="toggleEditOrder(${o.id})"><div class="orderHeadLeft"><b>${esc(o.toko)}</b><small>${esc(o.alamat)}</small></div>${window.bolehTempelWA&&window.bolehTempelWA()&&o.items.every(it=>!String(it.nama||'').trim())?`<button type="button" class="btnWAikon" aria-label="Tempel WA" title="Tempel WA" onclick="event.stopPropagation();bukaTempelWA(${o.id})">📋</button>`:''}<div class="orderHeadCenter"><button class="btnMobil ${isSplitOrder?'split':(o.mobil?'terpilih':'')}" onclick="event.stopPropagation();bukaPilihMobil(${o.id})">${labelMobil}</button></div><div class="orderHeadRight"><div class="kodeOrder">${esc(o.kodeOrder)}</div><button class="btnX" onclick="event.stopPropagation();hapusOrder(${o.id})">✕</button></div></div>${rows}<div class="orderTotalRow" onclick="selesaiEditOrder(${o.id})"><div style="display:flex;align-items:center;gap:6px"><b>Total</b><button class="btnStrukOrder" title="Cetak struk gambar" onclick="event.stopPropagation();bukaNotaGambar(${o.id})">📚</button></div><div style="display:flex;align-items:center"><span class="totalAngka">${total?fmt(total):""}</span><button class="btnPlusTotal" onclick="event.stopPropagation();tambahItem(${o.id})">+</button></div></div></div>`; }).join('');
 }
 async function toggleEditOrder(id){ if(window._lagiPindahCard===id){ window._lagiPindahCard=null; return; }
   if(editingOrderId!==id){ let o=orders.find(x=>x.id===id);
@@ -1674,7 +1674,6 @@ function onCariTokoCard(input, orderId){
       });
     }
   }
-  if(window.bolehTempelWA&&window.bolehTempelWA()&&!(o.toko||'').trim()) html='<div class="autoWA"><button class="btnWA" onclick="event.stopPropagation();hideAutoPelanggan();bukaTempelWA('+orderId+')">📋 Tempel WA</button></div>'+html;
   box.innerHTML=html;
   box.style.display='block';
   box.classList.toggle('bisaGeser', box.querySelectorAll('.autoItem').length>3);
@@ -2674,7 +2673,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.60';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.61';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
@@ -4915,9 +4914,7 @@ setTimeout(cekArsipWulan,4000); setInterval(cekArsipWulan,3600e3);
 #waAkar .row{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--l);align-items:center;font-size:15px}
 #waAkar .row b.q{width:34px;text-align:center}#waAkar .row .n{flex:1;min-width:0}#waAkar .row .s{width:76px;text-align:right;font-weight:900}
 #waAkar .tot{display:flex;justify-content:space-between;padding:12px 10px;font-weight:900;font-size:18px}
-.barisWA{padding:10px 10px 0}
-.autoWA{position:sticky;top:0;z-index:2;background:var(--card);padding:8px}
-.btnWA{width:100%;background:#dcfce7;color:#166534;font-weight:800;font-size:15px;padding:11px;border:2px solid #16a34a;border-radius:12px;cursor:pointer;touch-action:manipulation}
+.btnWAikon{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid #16a34a;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 #waAkar #wa_layar{position:fixed;inset:0;height:100dvh;background:var(--wbg);display:none;flex-direction:column;z-index:9500}
 #waAkar #wa_layar.on{display:flex}
 #waAkar #wa_layar>.bar button{background:rgba(255,255,255,.2);color:#fff;padding:8px 12px;font-weight:800}
@@ -5206,7 +5203,9 @@ function buka(orderId){
   D={ B:barang.filter(b=>b.aktif!==false&&String(b.kode||'').trim()).map(b=>({jenis:b.jenis||'',nama:String(b.nama||b.kode),kode:String(b.kode),kemasan:b.kemasan||'',harga:angkaUang(b.harga)})),
       P:pelanggan.filter(p=>String(p.toko||'').trim()).map(p=>({toko:String(p.toko),alamat:String(p.alamat||''),nama:String(p.nama||'')})) };
   if(!D.B.length){ alert('Daftar barang masih kosong.'); return; }
-  P=siapkan(D.B); W={id:orderId,tanggal:o.tanggal,toko:null}; baris=[]; sel=0; saranToko=[];
+  P=siapkan(D.B); let it=D.P.findIndex(p=>kecil(p.toko)===kecil(o.toko)&&kecil(p.alamat)===kecil(o.alamat));
+  if(it<0){ it=D.P.length; D.P.push({toko:String(o.toko||''),alamat:String(o.alamat||''),nama:''}); }
+  W={id:orderId,tanggal:o.tanggal,toko:it}; baris=[]; sel=0; saranToko=[];
   if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
   siapkanLayar(); $('teks').value=''; mode(false); $('layar').classList.add('on');
   history.pushState({wa:1},'');
@@ -5220,18 +5219,16 @@ function simpanOrder(){
   const p=D.P[W.toko], isi=masukkan().map(r=>({qty:r.qty,nama:D.B[r.pilih].kode,harga:harga(r)}));
   if(!p||!isi.length) return;
   if(typeof beresTanggal!=='undefined'&&beresTanggal[W.tanggal]){ alert('Tanggal ini sudah BERES. Batalkan beres dulu di Rekap.'); return; }
-  let kosong=orders.find(x=>x.id===W.id&&!String(x.toko||'').trim());
-  let ada=orders.find(x=>x.id!==W.id&&x.tanggal===W.tanggal&&kecil(x.toko)===kecil(p.toko)&&kecil(x.alamat)===kecil(p.alamat));
-  if(ada){ const c=__tiketCache[String(ada.id)];
-    if(c&&c.deviceId!==deviceIdKu()&&(Date.now()-new Date(c.diambil).getTime())<10*60*1000){ alert('⚠️ Nota '+p.toko+' lagi dipegang '+c.label+'. Tunggu selesai, lalu tekan lagi.'); return; }
-    if(kosong){ catatHapusSengaja(kosong.id); orders=orders.filter(x=>x.id!==kosong.id); } }
-  let tuju=ada||kosong;
-  if(!tuju){ tuju={id:Date.now()*1000+Math.floor(Math.random()*1000),kodeOrder:nextKodeOrder(W.tanggal),toko:'',alamat:'',tanggal:W.tanggal,mobil:mobilUntukOrderBaru(),items:[]}; orders.push(tuju); }
-  if(!ada){ tuju.toko=p.toko; tuju.alamat=p.alamat; }
+  /* kartu asal; kalau sudah hilang, pakai nota toko yang sama atau buat baru */
+  let tuju=orders.find(x=>x.id===W.id&&kecil(x.toko)===kecil(p.toko)&&kecil(x.alamat)===kecil(p.alamat))
+    ||orders.find(x=>x.tanggal===W.tanggal&&kecil(x.toko)===kecil(p.toko)&&kecil(x.alamat)===kecil(p.alamat));
+  if(tuju){ const c=__tiketCache[String(tuju.id)];
+    if(c&&c.deviceId!==deviceIdKu()&&(Date.now()-new Date(c.diambil).getTime())<10*60*1000){ alert('⚠️ Nota '+p.toko+' lagi dipegang '+c.label+'. Tunggu selesai, lalu tekan lagi.'); return; } }
+  else { tuju={id:Date.now()*1000+Math.floor(Math.random()*1000),kodeOrder:nextKodeOrder(W.tanggal),toko:p.toko,alamat:p.alamat,tanggal:W.tanggal,mobil:mobilUntukOrderBaru(),items:[]}; orders.push(tuju); }
   tuju.items=(tuju.items||[]).filter(it=>String(it.qty??'').trim()!==''||String(it.nama||'').trim()!==''||String(it.harga??'').trim()!=='');
   isi.forEach(n=>{ const sama=tuju.items.find(it=>kecil(it.nama)===kecil(n.nama)&&angkaUang(it.harga)===n.harga&&!it.mobil&&!it.splitQty&&String(it.qty).trim()!=='');
     if(sama) sama.qty=angkaUang(sama.qty)+n.qty; else tuju.items.push(n); });
-  window.__tokoDraft=null; editingOrderId=null;
+  window.__tokoDraft=null; if(editingOrderId===tuju.id) tiketLepas(tuju.id); editingOrderId=null;
   tandaiBerubah(); renderOrder(true); jadwalKirim(); tutup();
   setTimeout(()=>kedipkanCard(tuju.id),80);
 }
@@ -5256,7 +5253,7 @@ bacaPesan=function(){
  mode(true); gambar();
 }
 gambarToko=function(){const o=W;
- if(o.toko!=null){$('tokoBar').innerHTML=`🏪 <b>${esc(D.P[o.toko].toko)}</b> ${esc(D.P[o.toko].alamat)} <button class="abu" data-t="-1" style="margin-left:auto">ganti</button>`;return;}
+ if(o.toko!=null){$('tokoBar').innerHTML=`🏪 <b>${esc(D.P[o.toko].toko)}</b> ${esc(D.P[o.toko].alamat)} `;return;}
  $('tokoBar').innerHTML='<b style="color:#b91c1c">Toko belum dipilih:</b> '+saranToko.map(i=>`<button class="abu" data-t="${i}">${esc(D.P[i].toko)} • ${esc(D.P[i].alamat)}</button>`).join('')+'<input type="search" id="wa_cariT" placeholder="ketik nama toko" style="flex:1;min-width:140px"><div id="wa_hasilT" style="width:100%"></div>';}
 $('tokoBar').addEventListener('input',e=>{if(e.target.id!=='wa_cariT')return;const q=e.target.value.toLowerCase().trim();
  $('hasilT').innerHTML=q.length<2?'':D.P.map((p,i)=>({p,i})).filter(x=>(x.p.toko+' '+x.p.nama+' '+x.p.alamat).toLowerCase().includes(q)).slice(0,5).map(x=>`<button class="abu" data-t="${x.i}" style="margin:3px">${esc(x.p.toko)} • ${esc(x.p.alamat)}</button>`).join('');});
