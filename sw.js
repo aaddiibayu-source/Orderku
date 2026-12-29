@@ -1,5 +1,5 @@
 const AWALAN='orderku-produksi-';
-const C=AWALAN+'v5.61';
+const C=AWALAN+'v5.62';
 const BERKAS=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(BERKAS.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));

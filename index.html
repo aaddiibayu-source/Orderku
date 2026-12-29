@@ -499,7 +499,7 @@ setTimeout(tutup,MAKS);})();
   <button class="drawerItem" id="drawer-backup" onclick="backupSaiki()" style="display:none;color:#92400e;font-weight:800"><span>●</span>BACKUP</button>
   <button class="drawerItem" id="drawer-pengaturan" onclick="showPage('pengaturan')"><span>⚙️</span>PENGATURAN</button>
   <button class="drawerItem" id="drawer-logout" onclick="gantiSalesDevice()" style="margin-top:auto;color:#dc2626"><span>🚪</span><span style="width:auto;font-size:16px">LOGOUT</span><small id="namaLogout" style="margin-left:auto;color:#888;font-weight:600"></small></button>
-  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.61</div>
+  <div class="drawerFoot" id="drawerFoot" style="margin-top:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none">ORDERKU • v5.62</div>
 </div>
 <div class="page active" id="page-order">
   <div class="wrap">
@@ -2673,7 +2673,7 @@ function terapkanProfil(){
   document.getElementById('topTitle').textContent=profil.nama;
   document.getElementById('drawerNama').textContent=profil.nama;
   document.getElementById('drawerTagline').textContent=profil.tagline;
-  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.61';
+  document.getElementById('drawerFoot').textContent=profil.nama+' \u2022 v5.62';
   let a=document.getElementById('inputNamaApp'),b=document.getElementById('inputTaglineApp');
   let ns=document.getElementById('inputNamaSales'); if(ns&&document.activeElement!==ns) ns.value=profil.namaTampil||profil.namaSales||'';
   if(a&&document.activeElement!==a) a.value=profil.nama===profilDefault.nama?'':profil.nama;
@@ -4966,6 +4966,31 @@ body.showInfo #waAkar .br .info,body.showInfo #waAkar .ket{display:block}
 #waAkar #wa_ringkas.on{display:flex}
 #waAkar #wa_ringkas .isi{flex:1;overflow-y:auto;padding:12px;max-width:520px;width:100%;margin:0 auto}
 #waAkar #wa_ringkas .kaki{padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff}
+/* v5.62: warna Tempel WA ikut Tampilan & Warna tiap sales */
+#waAkar{--a:var(--accent);--wbg:var(--bg);--m:var(--muted);--l:var(--line2);color:var(--text)}
+#waAkar button{color:var(--text)}
+#waAkar input,#waAkar textarea{background:var(--inputBg);color:var(--text);border-color:var(--line2);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+#waAkar .bar,#waAkar .head{background:linear-gradient(45deg,var(--gradStart),var(--gradEnd));color:#fff}
+#waAkar.polos .head{background:var(--card);color:var(--text);border-bottom:1px solid var(--line2)}
+#waAkar .utama{background:var(--accent);color:#fff}
+#waAkar .abu,#waAkar .jml button,#waAkar .alat button{background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--text)}
+#waAkar .card,#waAkar .br,#waAkar #wa_tokoBar,#waAkar #wa_panel,#waAkar #wa_ringkas .kaki,#waAkar #wa_hasil>div:last-child{background:var(--card);color:var(--text)}
+#waAkar #wa_panel{border-top-color:var(--accent)}
+#waAkar #wa_pilihan button{background:color-mix(in srgb,var(--accent) 9%,var(--card));color:var(--text)}
+#waAkar #wa_pilihan button.on,#waAkar .nol .pil button[data-s="stok"].on{background:var(--accent);color:#fff}
+#waAkar .br.aktif{outline-color:var(--accent)}
+#waAkar .br .asli{color:var(--text);border-bottom-color:var(--muted)}
+#waAkar .br .asli mark{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--hargaWarna)}
+#waAkar .br .baca .q,#waAkar .br .baca .ubah{color:var(--hargaWarna)}
+#waAkar .nol{color:#111}
+#waAkar .nol .row{color:#111}
+#waAkar .nol .pil button{background:#fff;color:#111}
+#waAkar .nol .pil button.on{color:#fff}
+#waAkar .nol .pil button[data-s="cancel"].on{background:#dc2626}
+#waAkar .nol input{background:#fff;color:#111}
+body.dark #waAkar .br .al{color:#fbbf24}
+body.dark #waAkar .br.pilih .al,body.dark #waAkar .br .baca span[style]{color:#fca5a5!important}
+.btnWAikon{border-color:var(--accent)}
 </style>
 <script>
 /* v5.60 TEMPEL WA: baca chat pelanggan jadi order. Selalu diperiksa dulu sebelum masuk. */
@@ -5207,7 +5232,7 @@ function buka(orderId){
   if(it<0){ it=D.P.length; D.P.push({toko:String(o.toko||''),alamat:String(o.alamat||''),nama:''}); }
   W={id:orderId,tanggal:o.tanggal,toko:it}; baris=[]; sel=0; saranToko=[];
   if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
-  siapkanLayar(); $('teks').value=''; mode(false); $('layar').classList.add('on');
+  siapkanLayar(); $('teks').value=''; document.getElementById('waAkar').classList.toggle('polos',!theme.gradient); mode(false); $('layar').classList.add('on');
   history.pushState({wa:1},'');
   sinkronIngatan();
 }
